@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياش في رواية الإمام شعبة بن عياش</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل مكتبة JSZip لقراءة ملف المقارنة المصور المضغوط مباشرة في المتصفح -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- خطوط عربية فاخرة للنصوص والقرآن الكريم -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        // تعريف دالة التنقل مبكراً لضمان استجابة التبويبات فور تحميل الصفحة
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-content').forEach(function(el) {
+                el.classList.add('hidden');
+            });
+            var target = document.getElementById('tab-' + tabId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.add('bg-emerald-900', 'text-amber-300', 'border-amber-400', 'shadow-sm');
+                    btn.classList.remove('text-slate-700', 'hover:bg-stone-100', 'border-transparent');
+                } else {
+                    btn.classList.remove('bg-emerald-900', 'text-amber-300', 'border-amber-400', 'shadow-sm');
+                    btn.classList.add('text-slate-700', 'hover:bg-stone-100', 'border-transparent');
+                }
+            });
+        };
+    </script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        .quran-text { font-family: 'Amiri Quran', 'Amiri', serif; line-height: 2; }
+        .font-amiri { font-family: 'Amiri', serif; }
+        .islamic-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(217, 119, 6, 0.08) 1px, #064e3b 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 pb-28">
+
+    <!-- الترويسة الرئيسية -->
+    <header class="islamic-pattern text-white shadow-lg border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-right">
+                    <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full text-xs font-bold mb-3">
+                        <i class="fas fa-book-quran ml-1"></i> علم القراءات القرآنية - طريق الشاطبية
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold font-amiri text-amber-300 tracking-wide">
+                        الرِّيَاشُ فِي رِوَايَةِ الإِمَامِ شُعْبَةَ بْنِ عَيَّاشٍ
+                    </h1>
+                    <p class="text-emerald-100 text-sm sm:text-base mt-2">
+                        تأليف فضيلة الشيخ <strong class="text-white">محمد نبهان بن حسين مصري</strong> رحمه الله - أستاذ القرآن والقراءات بجامعة أم القرى
+                    </p>
+                    <p class="text-amber-200/95 text-xs sm:text-sm mt-2 inline-flex items-center gap-2 bg-emerald-950/60 border border-amber-400/30 px-3.5 py-1.5 rounded-full">
+                        <i class="fas fa-code text-amber-400"></i> جمع وبرمجة: <strong class="text-white">أ/ عماد جابر محمد</strong> — نسألكم الدعاء
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <div class="bg-emerald-950/70 border border-emerald-700/60 px-4 py-3 rounded-2xl text-center">
+                        <div class="text-amber-400 font-bold text-xl">114</div>
+                        <div class="text-xs text-emerald-200">سورة مفهرسة</div>
+                    </div>
+                    <div class="bg-emerald-950/70 border border-emerald-700/60 px-4 py-3 rounded-2xl text-center">
+                        <div id="loaded-clips-counter" class="text-amber-400 font-bold text-xl">540</div>
+                        <div class="text-xs text-emerald-200">موضع مقارنة</div>
+                    </div>
+                    <div class="bg-emerald-950/70 border border-emerald-700/60 px-4 py-3 rounded-2xl text-center">
+                        <div id="loaded-images-counter" class="text-amber-400 font-bold text-xl">1080</div>
+                        <div class="text-xs text-emerald-200">لوحة رسم عثماني</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التبويبات -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-2 sm:px-4">
+            <div class="flex overflow-x-auto gap-1.5 py-2.5 no-scrollbar">
+                <button type="button" data-tab="intro" onclick="switchTab('intro')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 bg-emerald-900 text-amber-300 border-amber-400 shadow-sm transition flex items-center gap-2">
+                    <i class="fas fa-feather-pointed"></i> المقدمة والتراجم والإسناد
+                </button>
+                <button type="button" data-tab="usool" onclick="switchTab('usool')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
+                    <i class="fas fa-layer-group"></i> أصول الرواية
+                </button>
+                <button type="button" data-tab="farsh" onclick="switchTab('farsh')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
+                    <i class="fas fa-table-list"></i> فرش الحروف (114 سورة)
+                </button>
+                <button type="button" data-tab="audiolab" onclick="switchTab('audiolab')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
+                    <i class="fas fa-headphones-simple"></i> مختبر المقارنة الصوتية
+                </button>
+                <button type="button" data-tab="textlab" onclick="switchTab('textlab')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
+                    <i class="fas fa-images"></i> فهرس لوحات الرسم العثماني (540 موضعاً)
+                </button>
+                <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
+                    <i class="fas fa-circle-question"></i> اختبر معلوماتك
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- 1. تبويب المقدمة والتراجم -->
+        <section id="tab-intro" class="tab-content space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200">
+                <div class="flex items-center gap-3 mb-4 border-b border-stone-100 pb-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-950 font-amiri">مقدمة المؤلف ومنهج الكتاب</h2>
+                        <p class="text-xs text-slate-500">الرياش: النعومة والنعيم، واللباس الفاخر</p>
+                    </div>
+                </div>
+                <div class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+                    <p>
+                        يقول المؤلف فضيلة الشيخ <strong>محمد نبهان بن حسين مصري</strong> رحمه الله: «إن إحياء رواية شعبة وغيرها من القراءات، إحياء لما كان عليه السلف الصالح من هذه الأمة، حيث كان يوجد في المدينة الواحدة قراء مختلفون، تسمع من كل إمام في الصلاة قراءة غير ما تسمع من إمام آخر، وذلك لا يأتي إلا بتتبع القراءة، وتمحيصها، وإظهارها غضة طرية، تشنف لها الآذان وتطمئن إليها القلوب».
+                    </p>
+                    <p>
+                        وقد اعتمد المؤلف في هذا الكتاب على جعل <strong>رواية حفص عن عاصم أصلاً</strong>، ثم يذكر موضع الخلاف في <strong>رواية شعبة بن عياش</strong>، ويبين التوجيه الصوتي والصرفي لكل كلمة، ويضبطها بالشكل الدقيق على نطق شعبة لها.
+                    </p>
+                </div>
+            </div>
+
+            <!-- التراجم الثلاث -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200">
+                    <span class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full">الإمام القارئ</span>
+                    <h3 class="text-xl font-bold text-emerald-950 font-amiri mt-3 mb-2">الإمام عاصم بن أبي النجود</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        أبو بكر عاصم بن أبي النجود (بهدلة) الكوفي، أحد القراء السبعة، معدود من التابعين. قرأ على أبي عبد الرحمن السلمي وزر بن حبيش. انتهت إليه الإمامة في الإقراء بالكوفة، وكان أفصح الناس وأحسنهم صوتاً بالقرآن. توفي سنة 127هـ رحمه الله.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200">
+                    <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">الراوي الأول</span>
+                    <h3 class="text-xl font-bold text-emerald-950 font-amiri mt-3 mb-2">الإمام شعبة بن عياش</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        أبو بكر شعبة بن عياش بن سالم الأسدي الكوفي، ولد سنة 95هـ. لازم الإمام عاصماً ثلاث سنين في الحر والشتاء والأمطار حتى أتقن قراءته. مكث أربعين سنة يختم القرآن كل ليلة، وختم في زاوية بيته ثمان عشرة ألف ختمة. توفي سنة 193هـ.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200">
+                    <span class="bg-stone-200 text-slate-800 text-xs font-bold px-3 py-1 rounded-full">صاحب الحرز</span>
+                    <h3 class="text-xl font-bold text-emerald-950 font-amiri mt-3 mb-2">الإمام القاسم بن فيره الشاطبي</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        أبو القاسم القاسم بن فيره الرعيني الأندلسي الشاطبي الضرير، ولد سنة 538هـ. ناظم قصيدة (حرز الأماني ووجه التهاني) في القراءات السبع التي سارت بها الركبان. تصدر للإقراء بمصر، وتوفي بها سنة 590هـ رحمه الله.
+                    </p>
+                </div>
+            </div>
+
+            <!-- سلسلة الإسناد -->
+            <div class="bg-emerald-950 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+                <h3 class="text-xl font-bold text-amber-300 font-amiri mb-4 flex items-center gap-2">
+                    <i class="fas fa-link"></i> إسناد المؤلف المتصل لرواية شعبة عن عاصم
+                </h3>
+                <p class="text-xs sm:text-sm text-emerald-100 leading-loose">
+                    تلقى المؤلف الشيخ <strong>محمد نبهان مصري</strong> القراءات السبع عن شيوخه: الشيخ سعيد العبد الله الحموي، والشيخ عبد الغفار الدروبي، والشيخ بكري الطرابيشي، بأسانيدهم المتصلة إلى الإمام <strong>ابن الجزري</strong>، عن الإمام <strong>الشاطبي</strong>، عن الإمام <strong>أبي عمرو الداني</strong>، عن المقرئ فارس بن أحمد، عن عبد الله بن الحسين، عن أحمد بن يوسف القافلاني، عن شعيب الصريفيني، عن <strong>يحيى بن آدم</strong>، عن الإمام <strong>شعبة بن عياش</strong>، عن الإمام <strong>عاصم بن أبي النجود</strong>، عن أبي عبد الرحمن السلمي وزر بن حبيش، عن الصحابة الكرام: عثمان بن عفان، وعلي بن أبي طالب، وأبي بن كعب، وزيد بن ثابت، وعبد الله بن مسعود رضي الله عنهم، عن رسول الله ﷺ، عن جبريل عليه السلام، عن رب العزة جل جلاله.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. تبويب أصول الرواية -->
+        <section id="tab-usool" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200">
+                <h2 class="text-2xl font-bold text-emerald-950 font-amiri">أولاً: أصول رواية شعبة بن عياش</h2>
+                <p class="text-sm text-slate-600 mt-1">القواعد المطردة التي خالف فيها الإمام شعبة رواية حفص من طريق الشاطبية، مع أمثلة تطبيقية مسموعة.</p>
+            </div>
+            <div id="usool-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- 3. تبويب فرش الحروف (114 سورة) -->
+        <section id="tab-farsh" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-4">
+                <div class="border-b border-stone-100 pb-4">
+                    <h2 class="text-2xl font-bold text-emerald-950 font-amiri">ثانياً: فرش الحروف مرتباً على سور القرآن (114 سورة)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">مقارنة دقيقة بين رواية حفص ورواية شعبة في كل سورة مع التوجيه الصوتي والصرفي والاستماع المباشر.</p>
+                </div>
+
+                <!-- أدوات البحث والتصفية -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <select id="surah-select" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700"></select>
+                    <select id="diff-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                        <option value="all">جميع السور (114 سورة)</option>
+                        <option value="with-diff">السور التي فيها خلاف فقط</option>
+                        <option value="no-diff">السور المتفقة مع حفص</option>
+                    </select>
+                    <input type="text" id="farsh-search" placeholder="ابحث باسم السورة، الكلمة، أو رقم الآية..." class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                </div>
+            </div>
+            <div id="farsh-container" class="space-y-4"></div>
+        </section>
+
+        <!-- 4. تبويب مختبر المقارنة الصوتية -->
+        <section id="tab-audiolab" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-emerald-950 font-amiri">مختبر المقارنة الصوتية (جميع مواضع المصحف)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">استمع وقارن بين نطق رواية حفص ورواية شعبة متتابعين لجميع المواضع الـ 540 في المصحف الشريف.</p>
+                    </div>
+                    <span id="audiolab-total-badge" class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-extrabold self-start">
+                        <i class="fas fa-headphones text-emerald-700"></i> المواضع المعروضة: 0
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="audiolab-surah-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700"></select>
+                    <select id="audiolab-status-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                        <option value="all">جميع المواضع المفهرسة (540 موضعاً)</option>
+                        <option value="detailed">المواضع ذات التوجيه النصي المفصل</option>
+                        <option value="uploaded">المواضع ذات المقاطع الصوتية المدمجة (MP3)</option>
+                    </select>
+                    <input type="text" id="audiolab-search" placeholder="ابحث برقم الموضع 002-051 أو اسم السورة..." class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                </div>
+            </div>
+            <div id="audio-lab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- 5. تبويب فهرس لوحات الرسم العثماني (540 موضعاً) -->
+        <section id="tab-textlab" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-emerald-950 font-amiri">فهرس لوحات الرسم العثماني للمصحفين (حفص وشعبة)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">مقارنة بصرية مباشرة بلوحات الرسم العثماني الأصلية مع تظليل الكلمات التي وقع فيها الخلاف بين الروايتين.</p>
+                    </div>
+                    <span id="atlas-total-badge" class="text-xs font-extrabold text-emerald-900 bg-amber-100 border border-amber-300 px-3.5 py-2 rounded-xl self-start">
+                        <i class="fas fa-layer-group text-emerald-700 ml-1"></i> المواضع المصورة: 540 موضعاً
+                    </span>
+                </div>
+
+                <!-- فهرس السور السريع -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-950"><i class="fas fa-bookmark text-amber-600 ml-1"></i> الفهرس المصور للسور (اضغط لعرض لوحات السورة):</span>
+                        <button type="button" id="reset-surah-index-btn" class="text-xs text-emerald-800 hover:underline font-bold">عرض الكل</button>
+                    </div>
+                    <div id="uthmani-surah-index-chips" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-stone-50 rounded-xl border border-stone-200"></div>
+                </div>
+
+                <!-- أدوات تصفية اللوحات -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <select id="textlab-surah-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700"></select>
+                    <select id="textlab-type-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                        <option value="all">جميع اللوحات المصورة</option>
+                        <option value="with-notes">المواضع ذات الشرح التفصيلي</option>
+                    </select>
+                    <input type="text" id="textlab-search" placeholder="ابحث برقم الآية أو اسم السورة أو الكلمة..." class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                </div>
+            </div>
+            <div id="textlab-container" class="space-y-6"></div>
+        </section>
+
+        <!-- 6. تبويب اختبر معلوماتك -->
+        <section id="tab-quiz" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-emerald-950 font-amiri">اختبر معلوماتك في رواية الإمام شعبة</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">اختر مسار الاختبار المناسب، ويتم توليد نموذج أسئلة متجدد بترتيب مختلف في كل مرة.</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span id="quiz-score-badge" class="bg-amber-100 text-amber-950 border border-amber-300 font-extrabold px-3.5 py-2 rounded-xl text-xs">النتيجة: 0 / 6</span>
+                        <button type="button" id="regenerate-quiz-btn" class="bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fas fa-arrows-rotate"></i> توليد أسئلة جديدة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- أزرار اختيار مسار الاختبار -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-quiz-cat="all" class="quiz-cat-btn bg-emerald-900 text-amber-300 font-bold px-3.5 py-2 rounded-xl text-xs transition shadow-xs">اختبار شامل</button>
+                    <button type="button" data-quiz-cat="usool" class="quiz-cat-btn bg-white hover:bg-emerald-50 text-slate-700 border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs transition">أصول الرواية</button>
+                    <button type="button" data-quiz-cat="farsh" class="quiz-cat-btn bg-white hover:bg-emerald-50 text-slate-700 border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs transition">فرش الحروف</button>
+                    <button type="button" data-quiz-cat="sakt_idgham" class="quiz-cat-btn bg-white hover:bg-emerald-50 text-slate-700 border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs transition">السكت والإدغام</button>
+                    <button type="button" data-quiz-cat="imalah_hamz" class="quiz-cat-btn bg-white hover:bg-emerald-50 text-slate-700 border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs transition">الإمالة والهمز</button>
+                </div>
+
+                <!-- صندوق النتيجة النهائية -->
+                <div id="quiz-summary-box" class="hidden bg-emerald-950 text-white p-5 rounded-2xl border-2 border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 id="quiz-summary-title" class="text-lg font-bold text-amber-300 font-amiri"></h3>
+                        <p id="quiz-summary-text" class="text-xs text-emerald-100 mt-1"></p>
+                    </div>
+                    <button type="button" id="quiz-retry-new-btn" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs transition shrink-0">
+                        <i class="fas fa-rotate-right ml-1"></i> نموذج أسئلة جديد
+                    </button>
+                </div>
+
+                <div id="quiz-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="max-w-7xl mx-auto px-4 mt-8 mb-4">
+        <div class="bg-white rounded-2xl p-5 shadow-xs border border-stone-200 text-center space-y-1.5">
+            <p class="text-sm font-bold text-emerald-950">
+                <i class="fas fa-laptop-code text-amber-600 ml-1"></i> جمع وبرمجة: <span class="text-emerald-800">أ/ عماد جابر محمد</span> — <span class="text-amber-700">نسألكم الدعاء</span>
+            </p>
+            <p class="text-xs text-slate-500">
+                المادة العلمية مستفادة من كتاب «الرياش في رواية الإمام شعبة بن عياش» لفضيلة الشيخ محمد نبهان بن حسين مصري رحمه الله
+            </p>
+        </div>
+    </footer>
+
+    <!-- شريط المشغّل الصوتي العائم -->
+    <div id="floating-player" class="hidden fixed bottom-0 inset-x-0 z-40 bg-emerald-950/95 backdrop-blur-md text-white border-t-2 border-amber-500 shadow-2xl px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <span id="player-badge" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-emerald-950 shrink-0">شعبة عن عاصم</span>
+                <div class="min-w-0">
+                    <div id="player-title" class="font-bold text-sm text-amber-300 truncate">سورة البقرة</div>
+                    <div id="player-subtitle" class="text-xs text-emerald-100 truncate">تلاوة مقارنة</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <audio id="quran-audio-element" controls class="h-9 w-full sm:w-72 rounded-lg"></audio>
+                <button type="button" id="close-player-btn" class="w-8 h-8 rounded-full bg-emerald-900 hover:bg-red-700 text-white flex items-center justify-center shrink-0 transition" title="إغلاق المشغل">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script id="embedded-media-store" type="application/json">{}</script>
+
+    <script>
+        // دالة تحويل أرقام الآيات العربية أو الإنجليزية إلى رقم صحيح
+        function parseFirstAyahNumber(ayahStr) {
+            if (typeof ayahStr === 'number') return ayahStr;
+            const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+            const normalized = String(ayahStr || '1').replace(/[٠-٩]/g, function(d) {
+                return String(arabicDigits.indexOf(d));
+            });
+            const match = normalized.match(/\d+/);
+            return match ? parseInt(match[0], 10) : 1;
+        }
+
+        // مخزن المقاطع الصوتية وصور الرسم العثماني المرتبطة بمجلدات الاستضافة (./audio/ و ./images/)
+        const uploadedShubahClips = {};
+        const uploadedUthmaniImages = {};
+
+        // تهيئة وتحميل مسارات الصور والصوتيات تلقائياً من مجلدات ./images/ و ./audio/ بجانب index.html
+        async function autoLoadEmbeddedAndHostedMedia() {
+            let audioBasePath = './audio/';
+            let imagesBasePath = './images/';
+
+            // التحقق الذكي من وجود الملفات داخل المجلدات الفرعية أو في الجذر مباشرة
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                for (const path of ['./audio/', './']) {
+                    try {
+                        const res = await fetch(`${path}002-051.mp3`, { method: 'HEAD' });
+                        if (res.ok) { audioBasePath = path; break; }
+                    } catch (e) {}
+                }
+                for (const path of ['./images/', './']) {
+                    try {
+                        const res = await fetch(`${path}002-051-hafs.png`, { method: 'HEAD' });
+                        if (res.ok) { imagesBasePath = path; break; }
+                    } catch (e) {}
+                }
+            }
+
+            fullQuranAtlasIndex.forEach(function(key) {
+                const parts = key.split('-');
+                uploadedShubahClips[key] = `${audioBasePath}${key}.mp3`;
+                uploadedUthmaniImages[key] = {
+                    key: key,
+                    surahNum: parseInt(parts[0], 10),
+                    ayahNum: parseInt(parts[1], 10),
+                    isDirectUrl: true,
+                    hafsUrl: `${imagesBasePath}${key}-hafs.png`,
+                    shubahUrl: `${imagesBasePath}${key}-shubah.png`
+                };
+            });
+
+            document.getElementById('loaded-clips-counter').textContent = fullQuranAtlasIndex.length;
+            document.getElementById('loaded-images-counter').textContent = fullQuranAtlasIndex.length * 2;
+
+            filterFarsh();
+            renderAudioLab();
+            populateTextLabFilters();
+            renderTextLab();
+        }
+
+        // عدد آيات كل سورة لحساب الرقم التسلسلي للآية في المصحف (لتلاوة حفص آية بآية)
+        const surahAyahCounts = [
+            0, 7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135,
+            112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89,
+            59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30,
+            52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15,
+            21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6
+        ];
+
+        function getGlobalAyahNumber(surahNum, ayahNum) {
+            let total = 0;
+            for (let i = 1; i < surahNum; i++) {
+                total += surahAyahCounts[i] || 0;
+            }
+            return total + ayahNum;
+        }
+
+        async function getUthmaniImagePairUrls(clipKey) {
+            return uploadedUthmaniImages[clipKey] || null;
+        }
+
+        document.getElementById('close-player-btn').addEventListener('click', function() {
+            const audioEl = document.getElementById('quran-audio-element');
+            audioEl.pause();
+            document.getElementById('floating-player').classList.add('hidden');
+        });
+
+        // دالة تشغيل تلاوة آية واحدة (حفص من التلاوة الرقمية، وشعبة من مجلد الصوتيات)
+        function playQuranAyahRecitation(surahNum, ayahStr, riwayah, surahName, wordText, descText, onEndedCallback) {
+            const floatingPlayer = document.getElementById('floating-player');
+            const badge = document.getElementById('player-badge');
+            const title = document.getElementById('player-title');
+            const subtitle = document.getElementById('player-subtitle');
+            const audioEl = document.getElementById('quran-audio-element');
+
+            const ayahNum = parseFirstAyahNumber(ayahStr);
+            const clipKey = `${String(surahNum).padStart(3, '0')}-${String(ayahNum).padStart(3, '0')}`;
+
+            floatingPlayer.classList.remove('hidden');
+            audioEl.onended = null;
+
+            if (riwayah === 'hafs') {
+                badge.textContent = 'حفص عن عاصم';
+                badge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold bg-stone-200 text-slate-900 shrink-0';
+                title.textContent = `سورة ${surahName} - آية ${ayahStr} (${wordText})`;
+                subtitle.textContent = 'تلاوة رواية حفص عن عاصم (الشيخ محمود خليل الحصري)';
+
+                const globalAyah = getGlobalAyahNumber(surahNum, ayahNum);
+                audioEl.src = `https://cdn.islamic.network/quran/audio/128/ar.husary/${globalAyah}.mp3`;
+                if (typeof onEndedCallback === 'function') {
+                    audioEl.onended = onEndedCallback;
+                }
+                audioEl.play().catch(function() {
+                    subtitle.textContent = 'اضغط على زر التشغيل في الشريط الصوتي للاستماع.';
+                });
+            } else {
+                badge.textContent = 'شعبة عن عاصم';
+                badge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-emerald-950 shrink-0';
+                title.textContent = `سورة ${surahName} - آية ${ayahStr} (${wordText})`;
+
+                const localUrl = uploadedShubahClips[clipKey] || `./audio/${clipKey}.mp3`;
+                subtitle.textContent = descText || 'تلاوة رواية شعبة بن عاصم';
+                audioEl.src = localUrl;
+                audioEl.onerror = function() {
+                    subtitle.textContent = `تعذر العثور على الملف الصوتي (${clipKey}.mp3) في مجلد الصوتيات.`;
+                };
+                audioEl.play().catch(function() {
+                    subtitle.textContent = 'اضغط على زر التشغيل في الشريط الصوتي للاستماع.';
+                });
+            }
+        }
+
+        // دالة المقارنة الصوتية المتتابعة (حفص ثم شعبة)
+        function playSequenceComparison(surahNum, ayahStr, surahName, hafsWord, shubahWord, descText) {
+            playQuranAyahRecitation(surahNum, ayahStr, 'hafs', surahName, hafsWord, 'رواية حفص', function() {
+                setTimeout(function() {
+                    playQuranAyahRecitation(surahNum, ayahStr, 'shubah', surahName, shubahWord, descText);
+                }, 500);
+            });
+        }
+
+        // بيانات أصول رواية شعبة من كتاب الرياش
+        const usoolData = [
+            {
+                title: "باب الهمز",
+                icon: "fa-spell-check",
+                summary: "إبدال الواو همزة، وزيادة همزات الاستفهام، وإبدال الهمزة واواً في مواضع مخصوصة.",
+                items: [
+                    { rule: "إبدال الواو همزة في (هُزُوًا) و(كُفُوًا) حيث وقعتا", hafs: "هُزُوًا / كُفُوًا", shubah: "هُزُؤًا / كُفُؤًا", surah: "البقرة", surahNum: 2, ayah: "٦٧" },
+                    { rule: "زيادة همزة الاستفهام في (أآمنتم) و(أإنكم) و(أإن لنا)", hafs: "ءَامَنتُمْ", shubah: "أَءَامَنتُمْ", surah: "الأعراف", surahNum: 7, ayah: "١٢٣" },
+                    { rule: "إبدال الهمزة الأولى واواً في (اللؤلؤ) معرفاً ومنكراً", hafs: "وَلُؤْلُؤًا", shubah: "وَلُولُؤًا", surah: "الحج", surahNum: 22, ayah: "٢٣" },
+                    { rule: "تحقيق الهمزة الثانية في (أأعجمي) بسورة فصلت", hafs: "ءَا۬عْجَمِيٌّ", shubah: "أَأَعْجَمِيٌّ", surah: "فصلت", surahNum: 41, ayah: "٤٤" },
+                    { rule: "إبدال الهمزة واواً ساكنة مدية في (مؤصدة)", hafs: "مُّؤْصَدَةٌ", shubah: "مُّوصَدَةٌ", surah: "البلد", surahNum: 90, ayah: "٢٠" }
+                ]
+            },
+            {
+                title: "باب الإدغام",
+                icon: "fa-compress-arrows-alt",
+                summary: "إدغام الذال في التاء، وإدغام النون في الواو وصلاً في الفواتح.",
+                items: [
+                    { rule: "إدغام الذال في التاء في باب (اتخذتم) و(أخذت) حيثما وقع", hafs: "اتَّخَذْتُمُ", shubah: "اتَّخَتُّمُ", surah: "البقرة", surahNum: 2, ayah: "٥١" },
+                    { rule: "إدغام النون في الواو وصلاً في (يس والقرآن) و(ن والقلم)", hafs: "يسٓ ۚ وَالْقُرْءَانِ", shubah: "يَاسِيوَّالْقُرْءَانِ", surah: "يس", surahNum: 36, ayah: "١" }
+                ]
+            },
+            {
+                title: "باب الإمالة",
+                icon: "fa-wave-square",
+                summary: "النطق بالألف مائلة نحو الياء، والفتحة نحو الكسرة في مواضع محددة.",
+                items: [
+                    { rule: "إمالة الألف بعد الراء في (أدراك) و(أدراكم) حيثما وقعت", hafs: "أَدْرَىٰكَ", shubah: "أَدْرَٮٰكَ", surah: "الحاقة", surahNum: 69, ayah: "٣" },
+                    { rule: "إمالة الراء والألف في (رأى) إذا لم يأت بعدها ساكن", hafs: "رَءَا كَوْكَبًا", shubah: "رَٮٰ كَوْكَبًا", surah: "الأنعام", surahNum: 6, ayah: "٧٦" },
+                    { rule: "إمالة حروف (حي طهر) في فواتح السور (طه، يس، حم، الر...)", hafs: "طه", shubah: "طَٮٰهَٮٰ", surah: "طه", surahNum: 20, ayah: "١" },
+                    { rule: "إمالة الألف في (بل ران) مع ترك السكت وإدغام اللام في الراء", hafs: "بَلْ ۜ رَانَ", shubah: "بَرَّانَ", surah: "المطففين", surahNum: 83, ayah: "١٤" },
+                    { rule: "تنبيه: لم يُمل (مجراها) في هود، بل ضم الميم وفتح الراء", hafs: "مَجْر۪ىٰهَا", shubah: "مُجْرَاهَا", surah: "هود", surahNum: 11, ayah: "٤١" }
+                ]
+            },
+            {
+                title: "ياءات الإضافة والزوائد والسكت",
+                icon: "fa-ban",
+                summary: "إسكان ياءات الإضافة، وحذف ياء (آتان) بالنمل، وترك السكتات الأربع.",
+                items: [
+                    { rule: "إسكان ياء الإضافة في (معي) و(أجري) و(بيتي) و(ولي دين)", hafs: "وَلِيَ دِينِ", shubah: "وَلِيْ دِينِ", surah: "الكافرون", surahNum: 109, ayah: "٦" },
+                    { rule: "فتح الياء في (عهدي الظالمين) و(من بعدي اسمه)", hafs: "عَهْدِى الظَّالِمِينَ", shubah: "عَهْدِيَ الظَّالِمِينَ", surah: "البقرة", surahNum: 2, ayah: "١٢٤" },
+                    { rule: "حذف الياء وصلاً ووقفاً في (فما آتان الله) بسورة النمل", hafs: "فَمَآ ءَاتَىٰنِۦَ اللَّهُ", shubah: "فَمَآ ءَاتَانِ اللَّهُ", surah: "النمل", surahNum: 27, ayah: "٣٦" },
+                    { rule: "ترك السكت في المواضع الأربعة: (عوجاً قيماً)، (مرقدنا هذا)، (من راق)، (بل ران)", hafs: "عِوَجَا ۜ قَيِّمًا", shubah: "عِوَجًا قَيِّمًا", surah: "الكهف", surahNum: 18, ayah: "١" }
+                ]
+            }
+        ];
+
+        function renderUsool() {
+            const container = document.getElementById('usool-container');
+            if (!container) return;
+            container.innerHTML = usoolData.map(function(group, gIdx) {
+                return `
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3 border-b border-stone-100 pb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                                <i class="fas ${group.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-emerald-950 font-amiri">${group.title}</h3>
+                                <p class="text-xs text-slate-500">${group.summary}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mt-4">
+                            ${group.items.map(function(item, iIdx) {
+                                return `
+                                <div class="bg-stone-50 p-3.5 rounded-xl border border-stone-200/80">
+                                    <p class="text-xs font-bold text-slate-700 mb-2">${item.rule}</p>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex items-center gap-3 text-sm">
+                                            <span class="bg-white px-2.5 py-1 rounded-lg border border-stone-200 text-slate-600">حفص: <strong class="quran-text text-base text-slate-900">${item.hafs}</strong></span>
+                                            <span class="bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 text-emerald-900">شعبة: <strong class="quran-text text-base text-emerald-950">${item.shubah}</strong></span>
+                                        </div>
+                                        <button type="button" data-usool-group="${gIdx}" data-usool-item="${iIdx}" class="usool-play-btn bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5">
+                                            <i class="fas fa-volume-up"></i> استماع (${item.surah}: ${item.ayah})
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // أسماء سور القرآن الكريم الـ 114
+        const allSurahNames = [
+            "", "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+            "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+            "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+            "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+            "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+            "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+            "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+            "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+            "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+            "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+            "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+            "المسد", "الإخلاص", "الفلق", "الناس"
+        ];
+
+        // بيانات فرش الحروف الشاملة من كتاب الرياش
+        const surahsFarshData = {
+            2: [
+                { ayah: "٥١", hafs: "ثُمَّ اتَّخَذْتُمُ", shubah: "ثُمَّ اتَّخَتُّمُ", desc: "أدغم الذال في التاء" },
+                { ayah: "٦٧", hafs: "هُزُوًا", shubah: "هُزُؤًا", desc: "بالهمز بدلاً من الواو" },
+                { ayah: "٨٠", hafs: "أَتَّخَذْتُمْ", shubah: "أَتَّخَتُّمْ", desc: "أدغم الذال في التاء" },
+                { ayah: "٨٥", hafs: "تَعْمَلُونَ", shubah: "يَعْمَلُونَ", desc: "بياء الغيبة بدل التاء" },
+                { ayah: "٩٢", hafs: "ثُمَّ اتَّخَذْتُمُ", shubah: "ثُمَّ اتَّخَتُّمُ", desc: "أدغم الذال في التاء" },
+                { ayah: "٩٧", hafs: "لِجِبْرِيلَ", shubah: "لِجَبْرَئِلَ", desc: "فتح الجيم والراء وزاد همزة مكسورة بعدها وحذف الياء" },
+                { ayah: "٩٨", hafs: "وَجِبْرِيلَ وَمِيكَىٰلَ", shubah: "وَجَبْرَئِلَ وَمِيكَائِيلَ", desc: "فتح الجيم والراء وهمز جبرائيل، وزاد همزة وياء في ميكائيل" },
+                { ayah: "١٢٤", hafs: "عَهْدِى الظَّالِمِينَ", shubah: "عَهْدِيَ الظَّالِمِينَ", desc: "فتح ياء الإضافة وصلاً" },
+                { ayah: "١٢٥", hafs: "بَيْتِىَ لِلطَّائِفِينَ", shubah: "بَيْتِيْ لِلطَّائِفِينَ", desc: "أسكن ياء الإضافة" },
+                { ayah: "١٤٠", hafs: "أَمْ تَقُولُونَ", shubah: "أَمْ يَقُولُونَ", desc: "بياء الغيبة بدل التاء" },
+                { ayah: "١٤٣", hafs: "لَرَءُوفٌ", shubah: "لَرَؤُفٌ", desc: "حذف الواو بعد الهمزة المضمومة" },
+                { ayah: "١٦٨", hafs: "خُطُوَاتِ", shubah: "خُطْوَاتِ", desc: "أسكن الطاء" },
+                { ayah: "١٧٧", hafs: "لَّيْسَ الْبِرَّ", shubah: "لَّيْسَ الْبِرُّ", desc: "رفع الراء بالضمة" },
+                { ayah: "١٨٢", hafs: "مِّن مُّوصٍ", shubah: "مِّن مُّوَّصٍ", desc: "فتح الواو وشدد الصاد" },
+                { ayah: "١٨٥", hafs: "وَلِتُكْمِلُوا", shubah: "وَلِتُكَمِّلُوا", desc: "فتح الكاف وشدد الميم" },
+                { ayah: "١٨٩", hafs: "الْبُيُوتَ", shubah: "الْبِيُوتَ", desc: "كسر الباء حيث وقعت" },
+                { ayah: "٢٠٧", hafs: "رَءُوفٌ", shubah: "رَؤُفٌ", desc: "حذف الواو" },
+                { ayah: "٢٠٨", hafs: "خُطُوَاتِ", shubah: "خُطْوَاتِ", desc: "أسكن الطاء" },
+                { ayah: "٢١٩", hafs: "إِثْمٌ كَبِيرٌ", shubah: "إِثْمٌ كَثِيرٌ", desc: "بالثاء المثلثة بدل الباء الموحدة" },
+                { ayah: "٢٢٢", hafs: "يَطْهُرْنَ", shubah: "يَطَّهَّرْنَ", desc: "شدد الطاء والهاء وفتحهما" },
+                { ayah: "٢٣١", hafs: "هُزُوًا", shubah: "هُزُؤًا", desc: "بالهمز بدلاً من الواو" },
+                { ayah: "٢٣٣", hafs: "لَا تُضَارَّ", shubah: "لَا تُضَارُّ", desc: "رفع الراء المشددة" },
+                { ayah: "٢٣٦", hafs: "قَدَرُهُ", shubah: "قَدْرُهُ", desc: "أسكن الدال في الموضعين" },
+                { ayah: "٢٤٠", hafs: "وَصِيَّةً", shubah: "وَصِيَّةٌ", desc: "رفع التاء بالتنوين المضموم" },
+                { ayah: "٢٤٥", hafs: "وَيَبْصُۜطُ", shubah: "وَيَبْصُطُ", desc: "قرأها بالصاد الخالصة وجهاً واحداً" },
+                { ayah: "٢٦٠", hafs: "جُزْءًا", shubah: "جُزُءًا", desc: "ضم الزاي" },
+                { ayah: "٢٧١", hafs: "فَنِعِمَّا / وَيُكَفِّرُ", shubah: "فَنِعْمَّا / وَنُكَفِّرُ", desc: "أسكن العين واختلسها في (فنعما)، وبالنون في (ونكفر)" },
+                { ayah: "٢٧٩", hafs: "فَأْذَنُوا", shubah: "فَآذِنُوا", desc: "فتح الهمزة ومدها وكسر الذال" }
+            ],
+            3: [
+                { ayah: "٢٧", hafs: "الْمَيِّتِ / الْمَيِّتَ", shubah: "الْمَيْتِ / الْمَيْتَ", desc: "خفف الياء وأسكنها فيهما" },
+                { ayah: "٤٩", hafs: "طَيْرًا", shubah: "طَائِرًا", desc: "زاد ألفاً وهمزة مكسورة" },
+                { ayah: "١١٥", hafs: "يَفْعَلُوا / يُكْفَرُوهُ", shubah: "تَفْعَلُوا / تُكْفَرُوهُ", desc: "بتاء الخطاب فيهما" },
+                { ayah: "١٤٠", hafs: "قَرْحٌ", shubah: "قُرْحٌ", desc: "ضم القاف في الموضعين" },
+                { ayah: "١٤٥", hafs: "نُؤْتِهِ مِنْهَا", shubah: "نُؤْتِهْ مِنْهَا", desc: "أسكن الهاء في الموضعين" },
+                { ayah: "١٥٤", hafs: "فِى بُيُوتِكُمْ", shubah: "فِى بِيُوتِكُمْ", desc: "كسر الباء" },
+                { ayah: "١٥٧", hafs: "يَجْمَعُونَ", shubah: "تَجْمَعُونَ", desc: "بتاء الخطاب" },
+                { ayah: "١٦٢", hafs: "رِضْوَانَ", shubah: "رُضْوَانَ", desc: "ضم الراء" },
+                { ayah: "١٧٢", hafs: "الْقَرْحُ", shubah: "الْقُرْحُ", desc: "ضم القاف" },
+                { ayah: "١٧٤", hafs: "وَرِضْوَانٍ", shubah: "وَرُضْوَانٍ", desc: "ضم الراء" },
+                { ayah: "١٨٧", hafs: "لَتُبَيِّنُنَّهُ وَلَا تَكْتُمُونَهُ", shubah: "لَيُبَيِّنُنَّهُ وَلَا يَكْتُمُونَهُ", desc: "بياء الغيبة بدل التاء فيهما" }
+            ],
+            5: [
+                { ayah: "٦", hafs: "وَأَرْجُلَكُمْ", shubah: "وَأَرْجُلِكُمْ", desc: "كسر اللام عطفاً على المجرور" }
+            ],
+            7: [
+                { ayah: "١٩٠", hafs: "شُرَكَاءَ", shubah: "شِرْكًا", desc: "بكسر الشين وسكون الراء وتنوين الكاف بالنصب" }
+            ],
+            11: [
+                { ayah: "٤١", hafs: "مَجْر۪ىٰهَا", shubah: "مُجْرَاهَا", desc: "بضم الميم وفتح الراء والألف بلا إمالة" }
+            ],
+            18: [
+                { ayah: "١", hafs: "عِوَجَا ۜ ﴿١﴾ قَيِّمًا", shubah: "عِوَجًا قَيِّمًا", desc: "ترك السكت مع الإخفاء" },
+                { ayah: "٢", hafs: "مِّن لَّدُنْهُ", shubah: "مِّن لَّدُنْهِ", desc: "إسكان الدال وإشمامها الضم وكسر النون والهاء" }
+            ],
+            75: [
+                { ayah: "٢٧", hafs: "مَنْ ۜ رَاقٍ", shubah: "مَرَّاقٍ", desc: "ترك السكت وإدغام النون في الراء" }
+            ],
+            83: [
+                { ayah: "١٤", hafs: "بَلْ ۜ رَانَ", shubah: "بَرَّانَ", desc: "ترك السكت وإدغام اللام في الراء وإمالة الألف" }
+            ],
+            109: [
+                { ayah: "٦", hafs: "وَلِىَ دِينِ", shubah: "وَلِىْ دِينِ", desc: "إسكان ياء الإضافة" }
+            ],
+            112: [
+                { ayah: "٤", hafs: "كُفُوًا أَحَدٌ", shubah: "كُفُؤًا أَحَدٌ", desc: "إبدال الواو همزة" }
+            ]
+        };
+
+        // بناء القائمة الكاملة للسور الـ 114 لجدول فرش الحروف
+        const fullSurahsList = [];
+        for (let s = 1; s <= 114; s++) {
+            fullSurahsList.push({
+                num: s,
+                name: allSurahNames[s],
+                diffs: surahsFarshData[s] || []
+            });
+        }
+
+        // قائمة الفهرس الكامل لجميع مواضع الخلاف في المصحف الشريف (540 موضعاً مفهرسة برمز السورة والآية)
+        const fullQuranAtlasIndex = [
+            // البقرة (28 موضعاً)
+            "002-051","002-067","002-080","002-085","002-092","002-097","002-098","002-124","002-125","002-140",
+            "002-143","002-168","002-177","002-182","002-185","002-189","002-207","002-208","002-219","002-222",
+            "002-231","002-233","002-236","002-240","002-245","002-260","002-271","002-279",
+            // آل عمران (11 موضعاً)
+            "003-027","003-049","003-115","003-140","003-145","003-154","003-157","003-162","003-172","003-174","003-187",
+            // النساء (13 موضعاً)
+            "004-010","004-011","004-015","004-019","004-024","004-025","004-058","004-073","004-094","004-115","004-124","004-152","004-154",
+            // المائدة (13 موضعاً)
+            "005-002","005-006","005-008","005-016","005-028","005-054","005-057","005-058","005-067","005-089","005-107","005-109","005-116",
+            // الأنعام (25 موضعاً)
+            "006-016","006-023","006-027","006-032","006-055","006-063","006-076","006-077","006-078","006-079",
+            "006-085","006-092","006-094","006-095","006-109","006-114","006-119","006-124","006-125","006-128",
+            "006-135","006-137","006-139","006-142","006-152",
+            // الأعراف (21 موضعاً)
+            "007-003","007-038","007-054","007-055","007-057","007-069","007-074","007-081","007-105","007-113",
+            "007-117","007-123","007-137","007-141","007-150","007-164","007-165","007-169","007-170","007-176","007-190",
+            // الأنفال (8 مواضع)
+            "008-017","008-018","008-019","008-042","008-059","008-061","008-066","008-068",
+            // التوبة (13 موضعاً)
+            "009-021","009-024","009-037","009-066","009-072","009-078","009-083","009-103","009-106","009-109","009-110","009-117","009-128",
+            // يونس (14 موضعاً)
+            "010-001","010-003","010-005","010-016","010-022","010-023","010-031","010-035","010-045","010-058","010-072","010-087","010-100","010-103",
+            // هود (19 موضعاً)
+            "011-001","011-024","011-028","011-029","011-030","011-040","011-041","011-042","011-051","011-068",
+            "011-070","011-071","011-087","011-092","011-093","011-108","011-111","011-121","011-123",
+            // يوسف (9 مواضع)
+            "012-001","012-005","012-012","012-024","012-028","012-047","012-062","012-064","012-109",
+            // الرعد (6 مواضع)
+            "013-001","013-004","013-016","013-031","013-033","013-042",
+            // إبراهيم (6 مواضع)
+            "014-001","014-002","014-009","014-022","014-031","014-047",
+            // الحجر (4 مواضع)
+            "015-001","015-008","015-054","015-056",
+            // النحل (12 موضعاً)
+            "016-007","016-011","016-012","016-030","016-047","016-066","016-068","016-076","016-080","016-092","016-112","016-119",
+            // الإسراء (16 موضعاً)
+            "017-001","017-007","017-010","017-013","017-017","017-023","017-031","017-038","017-042","017-060",
+            "017-072","017-083","017-085","017-093","017-102","017-107",
+            // الكهف (18 موضعاً)
+            "018-001","018-002","018-016","018-019","018-021","018-034","018-036","018-042","018-044","018-047",
+            "018-052","018-053","018-056","018-063","018-074","018-086","018-096","018-106",
+            // مريم (12 موضعاً)
+            "019-001","019-008","019-019","019-023","019-024","019-025","019-026","019-034","019-051","019-066","019-074","019-098",
+            // طه (16 موضعاً)
+            "020-001","020-012","020-018","020-031","020-032","020-053","020-058","020-061","020-063","020-069",
+            "020-071","020-077","020-087","020-096","020-097","020-119",
+            // الأنبياء (10 مواضع)
+            "021-004","021-029","021-030","021-034","021-047","021-057","021-060","021-088","021-096","021-104",
+            // الحج (9 مواضع)
+            "022-005","022-019","022-023","022-025","022-036","022-040","022-052","022-058","022-072",
+            // المؤمنون (12 موضعاً)
+            "023-008","023-020","023-027","023-035","023-036","023-052","023-072","023-085","023-089","023-110","023-112","023-114",
+            // النور (14 موضعاً)
+            "024-001","024-002","024-006","024-008","024-011","024-015","024-022","024-027","024-028","024-029",
+            "024-031","024-035","024-055","024-061",
+            // الفرقان (11 موضعاً)
+            "025-006","025-017","025-019","025-022","025-025","025-038","025-048","025-051","025-067","025-068","025-075",
+            // الشعراء (10 مواضع)
+            "026-001","026-036","026-045","026-049","026-061","026-116","026-137","026-167","026-187","026-224",
+            // النمل (13 موضعاً)
+            "027-001","027-007","027-010","027-022","027-025","027-028","027-036","027-042","027-060","027-063","027-067","027-082","027-093",
+            // القصص (12 موضعاً)
+            "028-001","028-005","028-009","028-029","028-032","028-034","028-035","028-037","028-048","028-057","028-071","028-072",
+            // العنكبوت (9 مواضع)
+            "029-001","029-012","029-025","029-029","029-038","029-041","029-051","029-055","029-066",
+            // الروم (11 موضعاً)
+            "030-001","030-003","030-010","030-011","030-019","030-022","030-039","030-040","030-048","030-050","030-054",
+            // لقمان (6 مواضع)
+            "031-001","031-006","031-007","031-013","031-016","031-017",
+            // السجدة (6 مواضع)
+            "032-001","032-007","032-010","032-017","032-024","032-026",
+            // الأحزاب (13 موضعاً)
+            "033-004","033-009","033-010","033-013","033-016","033-020","033-031","033-033","033-040","033-051","033-066","033-067","033-068",
+            // سبأ (14 موضعاً)
+            "034-003","034-005","034-007","034-009","034-014","034-015","034-017","034-019","034-023","034-033","034-037","034-040","034-048","034-052",
+            // فاطر (8 مواضع)
+            "035-001","035-009","035-018","035-028","035-033","035-036","035-039","035-040",
+            // يس (11 موضعاً)
+            "036-001","036-009","036-014","036-027","036-035","036-049","036-052","036-055","036-068","036-070","036-081",
+            // الصافات (11 موضعاً)
+            "037-006","037-008","037-012","037-016","037-037","037-053","037-068","037-102","037-123","037-126","037-130",
+            // ص (7 مواضع)
+            "038-001","038-012","038-016","038-023","038-024","038-058","038-063",
+            // الزمر (9 مواضع)
+            "039-003","039-007","039-009","039-023","039-029","039-038","039-056","039-064","039-073",
+            // غافر (11 موضعاً)
+            "040-001","040-021","040-026","040-028","040-037","040-040","040-047","040-055","040-060","040-074","040-076",
+            // فصلت (8 مواضع)
+            "041-001","041-009","041-016","041-029","041-040","041-044","041-047","041-053",
+            // الشورى (7 مواضع)
+            "042-001","042-002","042-005","042-021","042-030","042-033","042-052",
+            // الزخرف (13 موضعاً)
+            "043-001","043-018","043-019","043-024","043-033","043-035","043-038","043-053","043-057","043-058","043-071","043-080","043-088",
+            // الدخان (5 مواضع)
+            "044-001","044-018","044-022","044-045","044-056",
+            // الجاثية (6 مواضع)
+            "045-001","045-005","045-009","045-014","045-021","045-025",
+            // الأحقاف (7 مواضع)
+            "046-001","046-015","046-016","046-017","046-021","046-025","046-035",
+            // محمد (5 مواضع)
+            "047-004","047-015","047-018","047-020","047-031",
+            // الفتح (5 مواضع)
+            "048-009","048-010","048-015","048-017","048-029",
+            // الحجرات (4 مواضع)
+            "049-001","049-006","049-011","049-014",
+            // ق (3 مواضع)
+            "050-001","050-023","050-041",
+            // الذاريات (3 مواضع)
+            "051-001","051-023","051-058",
+            // الطور (4 مواضع)
+            "052-001","052-021","052-028","052-037",
+            // النجم (4 مواضع)
+            "053-001","053-019","053-050","053-051",
+            // القمر (3 مواضع)
+            "054-006","054-012","054-026",
+            // الرحمن (5 مواضع)
+            "055-012","055-033","055-035","055-039","055-056",
+            // الواقعة (5 مواضع)
+            "056-022","056-047","056-065","056-082","056-089",
+            // الحديد (6 مواضع)
+            "057-007","057-010","057-013","057-018","057-024","057-029",
+            // المجادلة (4 مواضع)
+            "058-002","058-008","058-009","058-011",
+            // الحشر (3 مواضع)
+            "059-005","059-014","059-017",
+            // الممتحنة (3 مواضع)
+            "060-003","060-004","060-010",
+            // الصف (3 مواضع)
+            "061-004","061-006","061-008",
+            // الجمعة (2 موضعان)
+            "062-002","062-009",
+            // المنافقون (3 مواضع)
+            "063-004","063-010","063-011",
+            // التغابن (2 موضعان)
+            "064-009","064-016",
+            // الطلاق (4 مواضع)
+            "065-001","065-003","065-006","065-011",
+            // التحريم (4 مواضع)
+            "066-003","066-004","066-008","066-012",
+            // الملك (4 مواضع)
+            "067-011","067-016","067-017","067-027",
+            // القلم (5 مواضع)
+            "068-001","068-014","068-033","068-042","068-051",
+            // الحاقة (5 مواضع)
+            "069-003","069-009","069-019","069-025","069-042",
+            // المعارج (4 مواضع)
+            "070-011","070-016","070-036","070-044",
+            // نوح (5 مواضع)
+            "071-006","071-011","071-021","071-023","071-028",
+            // الجن (6 مواضع)
+            "072-003","072-004","072-005","072-016","072-019","072-020",
+            // المزمل (4 مواضع)
+            "073-002","073-006","073-018","073-020",
+            // المدثر (6 مواضع)
+            "074-005","074-031","074-033","074-040","074-049","074-050",
+            // القيامة (5 مواضع)
+            "075-017","075-018","075-027","075-036","075-037",
+            // الإنسان (5 مواضع)
+            "076-004","076-015","076-016","076-021","076-030",
+            // المرسلات (4 مواضع)
+            "077-011","077-033","077-035","077-036",
+            // النبأ (4 مواضع)
+            "078-019","078-024","078-028","078-037",
+            // النازعات (4 مواضع)
+            "079-011","079-015","079-016","079-030",
+            // عبس (4 مواضع)
+            "080-003","080-007","080-010","080-025",
+            // التكوير (3 مواضع)
+            "081-010","081-012","081-024",
+            // الانفطار (2 موضعان)
+            "082-008","082-017",
+            // المطففين (4 مواضع)
+            "083-008","083-014","083-019","083-031",
+            // الانشقاق (2 موضعان)
+            "084-011","084-019",
+            // البروج (2 موضعان)
+            "085-015","085-022",
+            // الطارق (2 موضعان)
+            "086-002","086-004",
+            // الأعلى (2 موضعان)
+            "087-002","087-016",
+            // الغاشية (3 مواضع)
+            "088-004","088-011","088-022",
+            // الفجر (4 مواضع)
+            "089-015","089-016","089-017","089-025",
+            // البلد (3 مواضع)
+            "090-006","090-012","090-020",
+            // الشمس (1 موضع)
+            "091-015",
+            // الليل (1 موضع)
+            "092-014",
+            // الضحى (1 موضع)
+            "093-003",
+            // العلق (1 موضع)
+            "096-015",
+            // القدر (2 موضعان)
+            "097-002","097-004",
+            // البينة (1 موضع)
+            "098-006",
+            // الزلزلة (1 موضع)
+            "099-007",
+            // القارعة (1 موضع)
+            "101-010",
+            // الهمزة (3 مواضع)
+            "104-005","104-008","104-009",
+            // الكافرون (1 موضع)
+            "109-006",
+            // المسد (1 موضع)
+            "111-004",
+            // الإخلاص (1 موضع)
+            "112-004"
+        ];
+
+        function populateTextLabFilters() {
+            const surahFilter = document.getElementById('textlab-surah-filter');
+            const chipsContainer = document.getElementById('uthmani-surah-index-chips');
+            const totalBadge = document.getElementById('atlas-total-badge');
+            if (!surahFilter) return;
+
+            const currentVal = surahFilter.value;
+            const validKeys = fullQuranAtlasIndex.slice().sort();
+
+            if (totalBadge) {
+                totalBadge.innerHTML = `<i class="fas fa-layer-group text-emerald-700 ml-1"></i> المواضع المصورة: ${validKeys.length} موضعاً`;
+            }
+
+            const surahCounts = {};
+            validKeys.forEach(function(key) {
+                const sNum = parseInt(key.split('-')[0], 10);
+                surahCounts[sNum] = (surahCounts[sNum] || 0) + 1;
+            });
+
+            const uniqueSurahNums = Object.keys(surahCounts).map(Number).sort(function(a, b) { return a - b; });
+
+            surahFilter.innerHTML = '<option value="all">جميع السور المصورة (' + uniqueSurahNums.length + ' سورة / ' + validKeys.length + ' موضعاً)</option>' +
+                uniqueSurahNums.map(function(sNum) {
+                    const name = allSurahNames[sNum] || `سورة ${sNum}`;
+                    return `<option value="${sNum}">${sNum}. سورة ${name} (${surahCounts[sNum]} موضع)</option>`;
+                }).join('');
+
+            if (currentVal && Array.from(surahFilter.options).some(function(o) { return o.value === currentVal; })) {
+                surahFilter.value = currentVal;
+            }
+
+            if (chipsContainer) {
+                const activeSurah = surahFilter.value;
+                chipsContainer.innerHTML = uniqueSurahNums.map(function(sNum) {
+                    const name = allSurahNames[sNum] || `سورة ${sNum}`;
+                    const isSelected = String(sNum) === activeSurah;
+                    const btnStyle = isSelected
+                        ? 'bg-emerald-900 text-amber-300 border-emerald-950 font-extrabold shadow-xs'
+                        : 'bg-white hover:bg-amber-50 text-slate-800 border-stone-300 font-bold';
+                    return `<button type="button" data-index-surah="${sNum}" class="surah-index-chip-btn px-2.5 py-1 rounded-lg border text-xs transition ${btnStyle}">
+                        سورة ${name} <span class="text-[10px] opacity-80">(${surahCounts[sNum]})</span>
+                    </button>`;
+                }).join('');
+            }
+        }
+
+        async function renderTextLab() {
+            const container = document.getElementById('textlab-container');
+            if (!container) return;
+
+            const surahVal = document.getElementById('textlab-surah-filter').value;
+            const typeVal = document.getElementById('textlab-type-filter').value;
+            const query = document.getElementById('textlab-search').value.trim();
+
+            const sortedKeys = fullQuranAtlasIndex.slice().sort();
+
+            const filteredKeys = sortedKeys.filter(function(clipKey) {
+                const parts = clipKey.split('-');
+                const sNum = parseInt(parts[0], 10);
+                const aNum = parseInt(parts[1], 10);
+                const sName = allSurahNames[sNum] || '';
+
+                if (surahVal !== 'all' && String(sNum) !== surahVal) return false;
+
+                const farshMatch = (surahsFarshData[sNum] || []).find(function(d) {
+                    return parseFirstAyahNumber(d.ayah) === aNum;
+                });
+
+                if (typeVal === 'with-notes' && !farshMatch) return false;
+
+                if (query) {
+                    const blob = `${clipKey} سورة ${sName} ${aNum} ${farshMatch ? farshMatch.hafs + ' ' + farshMatch.shubah + ' ' + farshMatch.desc : ''}`;
+                    if (!blob.includes(query)) return false;
+                }
+                return true;
+            });
+
+            if (filteredKeys.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-stone-200">لا توجد لوحات مصورة مطابقة لخيارات البحث الحالية.</div>';
+                return;
+            }
+
+            // تجميع المواضع حسب السورة لإنشاء فهرس مصور منظم لكل سورة
+            const displaySlice = filteredKeys.slice(0, 60);
+            const groupedBySurah = new Map();
+
+            for (const clipKey of displaySlice) {
+                const parts = clipKey.split('-');
+                const sNum = parseInt(parts[0], 10);
+                const aNum = parseInt(parts[1], 10);
+                if (!groupedBySurah.has(sNum)) {
+                    groupedBySurah.set(sNum, []);
+                }
+                groupedBySurah.get(sNum).push({ clipKey, sNum, aNum });
+            }
+
+            const sectionsHtml = [];
+
+            for (const [sNum, items] of groupedBySurah.entries()) {
+                const sName = allSurahNames[sNum] || `سورة ${sNum}`;
+                const totalInSurah = sortedKeys.filter(function(k) { return parseInt(k.split('-')[0], 10) === sNum; }).length;
+                const cardsHtml = [];
+
+                for (const item of items) {
+                    const imgEntry = await getUthmaniImagePairUrls(item.clipKey);
+                    if (!imgEntry) continue;
+
+                    const farshMatch = (surahsFarshData[sNum] || []).find(function(d) {
+                        return parseFirstAyahNumber(d.ayah) === item.aNum;
+                    });
+                    const descText = farshMatch ? farshMatch.desc : 'مقارنة الرسم والتشكيل بين مصحفي حفص وشعبة';
+
+                    // شريط تظليل الكلمة التي وقع فيها الاختلاف بين الروايتين
+                    const hafsHighlightBadge = farshMatch
+                        ? `<span class="bg-amber-100 text-amber-950 border border-amber-400 px-3 py-0.5 rounded-lg text-xs font-extrabold shadow-2xs flex items-center gap-1.5">
+                               <i class="fas fa-highlighter text-amber-600 text-[10px]"></i> الكلمة المختلف فيها:
+                               <mark class="bg-amber-300/90 text-slate-950 px-2 py-0.5 rounded font-amiri text-base font-bold">${farshMatch.hafs}</mark>
+                           </span>`
+                        : `<span class="bg-amber-100/80 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-lg text-[11px] font-bold">
+                               <i class="fas fa-highlighter text-amber-600 ml-1"></i> موضع الخلاف: آية ${item.aNum}
+                           </span>`;
+
+                    const shubahHighlightBadge = farshMatch
+                        ? `<span class="bg-emerald-100 text-emerald-950 border border-emerald-400 px-3 py-0.5 rounded-lg text-xs font-extrabold shadow-2xs flex items-center gap-1.5">
+                               <i class="fas fa-highlighter text-emerald-700 text-[10px]"></i> الكلمة المختلف فيها:
+                               <mark class="bg-amber-300 text-emerald-950 px-2 py-0.5 rounded font-amiri text-base font-bold ring-1 ring-amber-500">${farshMatch.shubah}</mark>
+                           </span>`
+                        : `<span class="bg-emerald-100/80 text-emerald-900 border border-emerald-300 px-2.5 py-0.5 rounded-lg text-[11px] font-bold">
+                               <i class="fas fa-highlighter text-emerald-700 ml-1"></i> موضع الخلاف: آية ${item.aNum}
+                           </span>`;
+
+                    cardsHtml.push(`
+                    <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                        <div class="bg-stone-100/90 px-5 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="bg-emerald-900 text-amber-300 font-extrabold px-3 py-1 rounded-lg text-xs">
+                                    موضع ${item.clipKey} • سورة ${sName} - آية ${item.aNum}
+                                </span>
+                                <span class="text-xs font-bold text-slate-700">${descText}</span>
+                            </div>
+                            <button type="button" onclick="playSequenceComparison(${sNum}, '${item.aNum}', '${sName}', '${farshMatch ? farshMatch.hafs : ''}', '${farshMatch ? farshMatch.shubah : ''}', '${descText}')" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold px-3 py-1.5 rounded-xl text-xs transition inline-flex items-center gap-1.5 shadow-xs">
+                                <i class="fas fa-volume-up"></i> مقارنة صوتية
+                            </button>
+                        </div>
+
+                        <div class="p-4 sm:p-5 bg-amber-50/30 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <!-- لوحة مصحف حفص -->
+                            <div class="bg-white rounded-2xl p-3.5 border-2 border-stone-300 shadow-xs flex flex-col justify-between">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-stone-100">
+                                    <span class="text-xs font-extrabold text-slate-800 bg-stone-200 px-3 py-1 rounded-lg">
+                                        <i class="fas fa-scroll ml-1 text-slate-600"></i> رسم مصحف حفص العثماني (${item.clipKey}-hafs)
+                                    </span>
+                                    ${hafsHighlightBadge}
+                                </div>
+                                <div class="flex items-center justify-center bg-white rounded-xl p-2 min-h-[95px]">
+                                    <img src="${imgEntry.hafsUrl}" alt="رسم مصحف حفص ${item.clipKey}" loading="lazy" class="max-w-full h-auto rounded-lg object-contain">
+                                </div>
+                            </div>
+
+                            <!-- لوحة مصحف شعبة -->
+                            <div class="bg-white rounded-2xl p-3.5 border-2 border-emerald-500 shadow-xs flex flex-col justify-between">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-emerald-100">
+                                    <span class="text-xs font-extrabold text-emerald-950 bg-amber-300 px-3 py-1 rounded-lg">
+                                        <i class="fas fa-scroll ml-1 text-emerald-900"></i> رسم مصحف شعبة العثماني (${item.clipKey}-shubah)
+                                    </span>
+                                    ${shubahHighlightBadge}
+                                </div>
+                                <div class="flex items-center justify-center bg-white rounded-xl p-2 min-h-[95px]">
+                                    <img src="${imgEntry.shubahUrl}" alt="رسم مصحف شعبة ${item.clipKey}" loading="lazy" class="max-w-full h-auto rounded-lg object-contain">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `);
+                }
+
+                if (cardsHtml.length > 0) {
+                    sectionsHtml.push(`
+                    <div class="space-y-4">
+                        <div class="bg-emerald-950 text-white px-5 py-3.5 rounded-2xl flex items-center justify-between shadow-sm border-r-4 border-amber-400">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-amber-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center">${sNum}</span>
+                                <h3 class="text-xl font-bold font-amiri text-amber-300">سورة ${sName}</h3>
+                            </div>
+                            <span class="text-xs font-bold bg-emerald-900 text-amber-200 px-3 py-1 rounded-full border border-emerald-700">
+                                ${totalInSurah} موضع مصور بالرسم العثماني
+                            </span>
+                        </div>
+                        <div class="space-y-4">
+                            ${cardsHtml.join('')}
+                        </div>
+                    </div>
+                    `);
+                }
+            }
+
+            if (filteredKeys.length > 60) {
+                sectionsHtml.push(`
+                    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-center text-xs sm:text-sm text-amber-950 font-bold">
+                        يُعرض حالياً أول 60 لوحة من أصل ${filteredKeys.length} موضعاً. اضغط على اسم أي سورة في الفهرس المصور بالأعلى (مثل: سورة البقرة، سورة آل عمران، سورة النساء...) لعرض جميع لوحاتها فوراً.
+                    </div>
+                `);
+            }
+
+            container.innerHTML = sectionsHtml.join('');
+        }
+
+        document.getElementById('textlab-surah-filter').addEventListener('change', function() {
+            populateTextLabFilters();
+            renderTextLab();
+        });
+        document.getElementById('textlab-type-filter').addEventListener('change', renderTextLab);
+        document.getElementById('textlab-search').addEventListener('input', renderTextLab);
+        document.getElementById('reset-surah-index-btn')?.addEventListener('click', function() {
+            document.getElementById('textlab-surah-filter').value = 'all';
+            populateTextLabFilters();
+            renderTextLab();
+        });
+
+        function populateSurahSelects() {
+            const select = document.getElementById('surah-select');
+            if (!select) return;
+            select.innerHTML = '<option value="all">جميع السور (1 - 114)</option>' +
+                fullSurahsList.map(function(s) {
+                    const countText = s.diffs.length > 0 ? `(${s.diffs.length} موضع)` : '(لا خلاف)';
+                    return `<option value="${s.num}">${s.num}. سورة ${s.name} ${countText}</option>`;
+                }).join('');
+        }
+
+        function filterFarsh() {
+            const container = document.getElementById('farsh-container');
+            if (!container) return;
+
+            const surahVal = document.getElementById('surah-select').value;
+            const diffFilter = document.getElementById('diff-filter').value;
+            const query = document.getElementById('farsh-search').value.trim();
+
+            const filteredSurahs = fullSurahsList.filter(function(s) {
+                if (surahVal !== 'all' && String(s.num) !== surahVal) return false;
+                if (diffFilter === 'with-diff' && s.diffs.length === 0) return false;
+                if (diffFilter === 'no-diff' && s.diffs.length > 0) return false;
+                if (query) {
+                    if (s.name.includes(query)) return true;
+                    return s.diffs.some(function(d) {
+                        return d.hafs.includes(query) || d.shubah.includes(query) || d.desc.includes(query) || d.ayah.includes(query);
+                    });
+                }
+                return true;
+            });
+
+            if (filteredSurahs.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-stone-200">لا توجد نتائج مطابقة لبحثك.</div>';
+                return;
+            }
+
+            container.innerHTML = filteredSurahs.map(function(s) {
+                const matchingDiffs = query && !s.name.includes(query)
+                    ? s.diffs.filter(function(d) {
+                        return d.hafs.includes(query) || d.shubah.includes(query) || d.desc.includes(query) || d.ayah.includes(query);
+                    })
+                    : s.diffs;
+
+                return `
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                    <div class="bg-emerald-950 text-white px-5 py-3.5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center">${s.num}</span>
+                            <h3 class="text-lg font-bold font-amiri text-amber-300">سورة ${s.name}</h3>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full ${s.diffs.length > 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-emerald-900 text-emerald-200'}">
+                            ${s.diffs.length > 0 ? s.diffs.length + ' موضع خلاف' : 'لا خلاف فيها بين شعبة وحفص'}
+                        </span>
+                    </div>
+                    ${matchingDiffs.length > 0 ? `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-stone-100 text-slate-700 border-b border-stone-200 text-xs">
+                                    <th class="py-3 px-4 w-20">الآية</th>
+                                    <th class="py-3 px-4">رواية حفص</th>
+                                    <th class="py-3 px-4">رواية شعبة</th>
+                                    <th class="py-3 px-4">البيان والتوجيه</th>
+                                    <th class="py-3 px-4 text-center w-28">المقارنة</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100">
+                                ${matchingDiffs.map(function(d) {
+                                    const originalIdx = s.diffs.indexOf(d);
+                                    const clipKey = `${String(s.num).padStart(3, '0')}-${String(parseFirstAyahNumber(d.ayah)).padStart(3, '0')}`;
+                                    const isReady = Boolean(uploadedShubahClips[clipKey]);
+                                    const shubahBtnClass = isReady
+                                        ? 'bg-amber-500 hover:bg-amber-400 text-emerald-950 ring-2 ring-amber-300'
+                                        : 'bg-emerald-800 hover:bg-emerald-700 text-white';
+
+                                    return `
+                                    <tr class="hover:bg-stone-50/80 transition">
+                                        <td class="py-3 px-4 font-bold text-emerald-900">${d.ayah}</td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-2">
+                                                <span class="quran-text text-lg text-slate-900">${d.hafs}</span>
+                                                <button type="button" data-action="hafs" data-surah="${s.num}" data-diff="${originalIdx}" class="farsh-audio-btn w-7 h-7 rounded-full bg-stone-200 hover:bg-stone-300 text-slate-700 flex items-center justify-center text-xs shrink-0" title="استماع لحفص">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-2">
+                                                <span class="quran-text text-lg font-bold text-emerald-950">${d.shubah}</span>
+                                                <button type="button" data-action="shubah" data-surah="${s.num}" data-diff="${originalIdx}" class="farsh-audio-btn w-7 h-7 rounded-full ${shubahBtnClass} flex items-center justify-center text-xs shrink-0" title="${isReady ? 'تشغيل مقطع شعبة المرفوع' : 'ارفع ملف ' + clipKey + '.mp3 للتشغيل'}">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4 text-xs sm:text-sm text-slate-600">${d.desc}</td>
+                                        <td class="py-3 px-4 text-center">
+                                            <button type="button" data-action="compare" data-surah="${s.num}" data-diff="${originalIdx}" class="farsh-audio-btn bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-3 py-1.5 rounded-lg text-xs transition inline-flex items-center gap-1">
+                                                <i class="fas fa-exchange-alt"></i> مقارنة
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ` : `
+                    <div class="p-4 text-center text-xs text-slate-500 bg-stone-50/50">
+                        تتفق رواية شعبة مع رواية حفص في جميع كلمات هذه السورة.
+                    </div>
+                    `}
+                </div>
+            `;
+            }).join('');
+        }
+
+        document.getElementById('surah-select').addEventListener('change', filterFarsh);
+        document.getElementById('diff-filter').addEventListener('change', filterFarsh);
+        document.getElementById('farsh-search').addEventListener('input', filterFarsh);
+
+        // بناء القائمة الشاملة لمواضع المقارنة الصوتية (جميع مواضع المصحف الـ 540)
+        const allAudioLabItems = fullQuranAtlasIndex.map(function(clipKey) {
+            const parts = clipKey.split('-');
+            const sNum = parseInt(parts[0], 10);
+            const aNum = parseInt(parts[1], 10);
+            const sName = allSurahNames[sNum] || `سورة ${sNum}`;
+            const farshMatch = (surahsFarshData[sNum] || []).find(function(d) {
+                return parseFirstAyahNumber(d.ayah) === aNum;
+            });
+            return {
+                clipKey: clipKey,
+                surahNum: sNum,
+                ayahNum: aNum,
+                surah: sName,
+                ayah: farshMatch ? farshMatch.ayah : String(aNum),
+                hafs: farshMatch ? farshMatch.hafs : `الآية ${aNum} (حفص)`,
+                shubah: farshMatch ? farshMatch.shubah : `الآية ${aNum} (شعبة)`,
+                desc: farshMatch ? farshMatch.desc : `موضع خلاف بين روايتي حفص وشعبة في سورة ${sName} - الآية ${aNum} (رمز المقطع: ${clipKey}.mp3).`,
+                hasDetails: Boolean(farshMatch)
+            };
+        });
+
+        function populateAudioLabFilters() {
+            const surahFilter = document.getElementById('audiolab-surah-filter');
+            if (!surahFilter) return;
+
+            const surahCounts = {};
+            allAudioLabItems.forEach(function(item) {
+                surahCounts[item.surahNum] = (surahCounts[item.surahNum] || 0) + 1;
+            });
+
+            const uniqueSurahs = Object.keys(surahCounts).map(Number).sort(function(a, b) { return a - b; });
+            surahFilter.innerHTML = `<option value="all">جميع السور (${allAudioLabItems.length} موضعاً)</option>` +
+                uniqueSurahs.map(function(sNum) {
+                    return `<option value="${sNum}">${sNum}. سورة ${allSurahNames[sNum]} (${surahCounts[sNum]} موضع)</option>`;
+                }).join('');
+        }
+
+        function renderAudioLab() {
+            const grid = document.getElementById('audio-lab-grid');
+            if (!grid) return;
+
+            const surahVal = document.getElementById('audiolab-surah-filter')?.value || 'all';
+            const statusVal = document.getElementById('audiolab-status-filter')?.value || 'all';
+            const query = (document.getElementById('audiolab-search')?.value || '').trim();
+            const totalBadge = document.getElementById('audiolab-total-badge');
+
+            const filtered = allAudioLabItems.filter(function(item) {
+                if (surahVal !== 'all' && String(item.surahNum) !== surahVal) return false;
+                if (statusVal === 'detailed' && !item.hasDetails) return false;
+                if (statusVal === 'uploaded' && !uploadedShubahClips[item.clipKey]) return false;
+                if (query) {
+                    const searchBlob = `${item.clipKey} سورة ${item.surah} ${item.ayahNum} ${item.hafs} ${item.shubah} ${item.desc}`;
+                    if (!searchBlob.includes(query)) return false;
+                }
+                return true;
+            });
+
+            if (totalBadge) {
+                totalBadge.innerHTML = `<i class="fas fa-headphones text-emerald-700"></i> المواضع المعروضة: ${filtered.length} من ${allAudioLabItems.length}`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-stone-200">لا توجد مواضع صوتية مطابقة لخيارات البحث الحالية.</div>';
+                return;
+            }
+
+            const displaySlice = filtered.slice(0, 60);
+
+            grid.innerHTML = displaySlice.map(function(item) {
+                const isUploaded = Boolean(uploadedShubahClips[item.clipKey]);
+                const statusBadge = isUploaded
+                    ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] px-2.5 py-0.5 rounded-full"><i class="fas fa-check-circle ml-1"></i>MP3 مدمج</span>`
+                    : `<span class="bg-stone-100 text-slate-500 font-medium text-[11px] px-2.5 py-0.5 rounded-full">${item.clipKey}.mp3</span>`;
+
+                return `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200 flex flex-col justify-between hover:border-emerald-300 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-emerald-100 text-emerald-900 font-bold text-xs px-3 py-1 rounded-full">سورة ${item.surah} - آية ${item.ayah}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 my-3">
+                            <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 text-center">
+                                <div class="text-[11px] text-slate-500 mb-1">حفص</div>
+                                <div class="quran-text text-lg sm:text-xl text-slate-900">${item.hafs}</div>
+                            </div>
+                            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">
+                                <div class="text-[11px] text-emerald-700 mb-1">شعبة</div>
+                                <div class="quran-text text-lg sm:text-xl font-bold text-emerald-950">${item.shubah}</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.desc}</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-clip-key="${item.clipKey}" data-play-mode="hafs" class="lab-compare-btn bg-stone-200 hover:bg-stone-300 text-slate-900 font-bold py-2 px-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-play"></i> حفص
+                            </button>
+                            <button type="button" data-clip-key="${item.clipKey}" data-play-mode="shubah" class="lab-compare-btn ${isUploaded ? 'bg-amber-500 hover:bg-amber-400 text-emerald-950' : 'bg-emerald-800 hover:bg-emerald-700 text-white'} font-bold py-2 px-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-play"></i> شعبة
+                            </button>
+                        </div>
+                        <button type="button" data-clip-key="${item.clipKey}" data-play-mode="compare" class="lab-compare-btn w-full bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                            <i class="fas fa-exchange-alt"></i> مقارنة متتابعة (حفص ثم شعبة)
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('') + (filtered.length > 60 ? `
+                <div class="col-span-full bg-amber-50 border border-amber-300 rounded-2xl p-4 text-center text-xs sm:text-sm text-amber-950 font-bold">
+                    يُعرض حالياً أول 60 موضعاً من أصل ${filtered.length} موضعاً صوتياً. اختر سورة محددة من القائمة بالأعلى لعرض جميع مواضعها مباشرة.
+                </div>
+            ` : '');
+        }
+
+        document.getElementById('audiolab-surah-filter')?.addEventListener('change', renderAudioLab);
+        document.getElementById('audiolab-status-filter')?.addEventListener('change', renderAudioLab);
+        document.getElementById('audiolab-search')?.addEventListener('input', renderAudioLab);
+
+        // بنك الأسئلة الشامل والمتنوع لتوليد اختبارات متجددة في كل مرة
+        const quizQuestionBank = [
+            // فئة السكت والإدغام (sakt_idgham)
+            {
+                cat: "sakt_idgham",
+                q: "كيف يقرأ الإمام شعبة قوله تعالى (بَلْ ۜ رَانَ) في سورة المطففين؟",
+                options: ["بالسكت اللطيف كحفص", "بترك السكت وإدغام اللام في الراء وإمالة الألف (بَرَّانَ)", "بإظهار اللام مع التفخيم"],
+                correct: 1
+            },
+            {
+                cat: "sakt_idgham",
+                q: "ما مذهب الإمام شعبة في السكتات الأربع التي سكت عليها حفص؟",
+                options: ["ترك السكت في المواضع الأربعة جميعها", "يسكت في موضعين فقط", "يزيد عليها موضعين آخرين"],
+                correct: 0
+            },
+            {
+                cat: "sakt_idgham",
+                q: "ما حكم الذال عند التاء في نحو (اتَّخَذْتُمُ) و(أَخَذْتُ) في رواية شعبة؟",
+                options: ["الإظهار المطلق", "الإخفاء", "إدغام الذال في التاء إدغاماً كاملاً"],
+                correct: 2
+            },
+            {
+                cat: "sakt_idgham",
+                q: "كيف يقرأ شعبة (مَنْ ۜ رَاقٍ) في سورة القيامة؟",
+                options: ["بالسكت على النون كحفص", "بترك السكت وإدغام النون في الراء بلا غنة (مَرَّاقٍ)", "بإخفاء النون عند الراء"],
+                correct: 1
+            },
+            {
+                cat: "sakt_idgham",
+                q: "ما حكم النون في (يسٓ ۚ وَالْقُرْءَانِ) و(نٓ ۚ وَالْقَلَمِ) وصلاً عند شعبة؟",
+                options: ["الإظهار المطلق كحفص", "إدغام النون في الواو بغنة وصلاً", "القلب ميماً"],
+                correct: 1
+            },
+            {
+                cat: "sakt_idgham",
+                q: "كيف يقرأ شعبة (عِوَجَا ۜ ﴿١﴾ قَيِّمًا) في أول سورة الكهف؟",
+                options: ["بالسكت اللطيف على الألف", "بترك السكت وإخفاء التنوين عند القاف", "بإظهار التنوين"],
+                correct: 1
+            },
+            // فئة الإمالة والهمز (imalah_hamz)
+            {
+                cat: "imalah_hamz",
+                q: "كيف يقرأ شعبة كلمة (هُزُوًا) و(كُفُوًا) حيث وقعتا في القرآن؟",
+                options: ["بإسكان الزاي والفاء", "بإبدال الواو همزة: (هُزُؤًا) و(كُفُؤًا)", "بإبدال الواو ألفاً"],
+                correct: 1
+            },
+            {
+                cat: "imalah_hamz",
+                q: "كيف يقرأ شعبة كلمة (مَجْر۪ىٰهَا) في سورة هود؟",
+                options: ["بالإمالة الكبرى كحفص", "بضم الميم وفتح الراء بلا إمالة (مُجْرَاهَا)", "بكسر الميم وإمالة الراء"],
+                correct: 1
+            },
+            {
+                cat: "imalah_hamz",
+                q: "ما مذهب شعبة في حروف (حي طهر) في فواتح السور مثل (طه، يس، حم، الر)؟",
+                options: ["الفتح الخالص كحفص", "الإمالة الكبرى للألف بعد هذه الحروف", "التقليل وجهاً واحداً"],
+                correct: 1
+            },
+            {
+                cat: "imalah_hamz",
+                q: "كيف يقرأ شعبة كلمة (أَدْرَىٰكَ) و(أَدْرَىٰكُم) حيثما وقعت في المصحف؟",
+                options: ["بالفتح كحفص", "بإمالة الألف بعد الراء إمالة كبرى", "بحذف الألف"],
+                correct: 1
+            },
+            {
+                cat: "imalah_hamz",
+                q: "كيف يقرأ شعبة كلمة (مُّؤْصَدَةٌ) في سورتي البلد والهمزة؟",
+                options: ["بتحقيق الهمزة كحفص", "بإبدال الهمزة واواً ساكنة مدية (مُّوصَدَةٌ)", "بتسهيل الهمزة"],
+                correct: 1
+            },
+            {
+                cat: "imalah_hamz",
+                q: "كيف يقرأ شعبة (ءَا۬عْجَمِيٌّ) في سورة فصلت؟",
+                options: ["بتسهيل الهمزة الثانية كحفص", "بتحقيق الهمزتين معاً (أَأَعْجَمِيٌّ)", "بإسقاط الهمزة الأولى"],
+                correct: 1
+            },
+            // فئة أصول الرواية (usool)
+            {
+                cat: "usool",
+                q: "ما مذهب الإمام شعبة في ياء الإضافة في (وَلِيَ دِينِ) بسورة الكافرون و(بَيْتِيَ) بالبقرة؟",
+                options: ["فتح الياء وصلاً كحفص", "إسكان الياء وصلاً ووقفاً", "حذف الياء مطلقاً"],
+                correct: 1
+            },
+            {
+                cat: "usool",
+                q: "كيف يقرأ شعبة قوله تعالى (فَمَآ ءَاتَىٰنِۦَ اللَّهُ) في سورة النمل؟",
+                options: ["بإثبات الياء مفتوحة وصلاً كحفص", "بحذف الياء وصلاً ووقفاً (فَمَآ ءَاتَانِ اللَّهُ)", "بإثبات الياء ساكنة"],
+                correct: 1
+            },
+            {
+                cat: "usool",
+                q: "كيف يقرأ شعبة كلمة (اللُّؤْلُؤُ) معرفاً ومنكراً حيثما وقع في القرآن؟",
+                options: ["بهمزتين كحفص", "بإبدال الهمزة الأولى واواً ساكنة (اللُّولُؤُ)", "بإبدال الهمزة الثانية واواً"],
+                correct: 1
+            },
+            {
+                cat: "usool",
+                q: "ما مذهب شعبة في ياء الإضافة في (عَهْدِي الظَّالِمِينَ) بالبقرة؟",
+                options: ["إسكان الياء", "فتح الياء وصلاً (عَهْدِيَ الظَّالِمِينَ)", "حذف الياء"],
+                correct: 1
+            },
+            {
+                cat: "usool",
+                q: "من هو الراوي الأول عن الإمام عاصم بن أبي النجود ومؤلف كتاب الرياش؟",
+                options: ["الإمام شعبة بن عياش، وألف الكتاب الشيخ محمد نبهان مصري", "الإمام حفص بن سليمان، وألفه الشاطبي", "الإمام ورش، وألفه ابن الجزري"],
+                correct: 0
+            },
+            // فئة فرش الحروف (farsh)
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة كلمة (الْبُيُوتَ) و(بُيُوتِكُمْ) حيث وقعت في القرآن؟",
+                options: ["بضم الباء كحفص", "بكسر الباء (الْبِيُوتَ / بِيُوتِكُمْ)", "بفتح الباء"],
+                correct: 1
+            },
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة قوله تعالى (لَّيْسَ الْبِرَّ أَن تُوَلُّوا) في سورة البقرة آية 177؟",
+                options: ["بنصب الراء كحفص", "برفع الراء بالضمة (لَّيْسَ الْبِرُّ)", "بكسر الراء"],
+                correct: 1
+            },
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة كلمة (خُطُوَاتِ) في سورة البقرة وحيثما وقعت؟",
+                options: ["بضم الطاء كحفص", "بإسكان الطاء (خُطْوَاتِ)", "بفتح الطاء"],
+                correct: 1
+            },
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة (رِضْوَانَ) و(رِضْوَانٍ) في جميع القرآن (إلا الموضع الثاني بالمائدة)؟",
+                options: ["بكسر الراء كحفص", "بضم الراء (رُضْوَانَ)", "بفتح الراء"],
+                correct: 1
+            },
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة (مِّن لَّدُنْهُ) في سورة الكهف آية 2؟",
+                options: ["بضم الدال وإسكان النون كحفص", "بإسكان الدال وإشمامها الضم وكسر النون والهاء (مِّن لَّدُنْهِ)", "بفتح الدال والنون"],
+                correct: 1
+            },
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة (وَيَبْصُۜطُ) في سورة البقرة آية 245؟",
+                options: ["بالسين الخالصة", "بالصاد الخالصة وجهاً واحداً", "بالزاي"],
+                correct: 1
+            },
+            {
+                cat: "farsh",
+                q: "كيف يقرأ شعبة (لِجِبْرِيلَ) في سورة البقرة؟",
+                options: ["بكسر الجيم والراء بلا همز كحفص", "بفتح الجيم والراء مع همزة مكسورة (لِجَبْرَئِلَ)", "بضم الجيم"],
+                correct: 1
+            }
+        ];
+
+        let currentQuizCategory = 'all';
+        let activeQuizQuestions = [];
+        let quizScore = 0;
+        const answeredSet = new Set();
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function generateNewQuiz(category) {
+            if (category) {
+                currentQuizCategory = category;
+            }
+            quizScore = 0;
+            answeredSet.clear();
+
+            const pool = currentQuizCategory === 'all'
+                ? quizQuestionBank
+                : quizQuestionBank.filter(function(q) { return q.cat === currentQuizCategory; });
+
+            // اختيار 6 أسئلة عشوائية وخلط ترتيب خيارات كل سؤال
+            const selected = shuffleArray(pool).slice(0, 6);
+            activeQuizQuestions = selected.map(function(item) {
+                const indexedOpts = item.options.map(function(text, idx) {
+                    return { text: text, isCorrect: idx === item.correct };
+                });
+                const shuffledOpts = shuffleArray(indexedOpts);
+                return {
+                    q: item.q,
+                    options: shuffledOpts.map(function(o) { return o.text; }),
+                    correct: shuffledOpts.findIndex(function(o) { return o.isCorrect; })
+                };
+            });
+
+            // تحديث حالة أزرار الفئات
+            document.querySelectorAll('.quiz-cat-btn').forEach(function(btn) {
+                if (btn.getAttribute('data-quiz-cat') === currentQuizCategory) {
+                    btn.className = 'quiz-cat-btn bg-emerald-900 text-amber-300 font-bold px-3.5 py-2 rounded-xl text-xs transition shadow-xs';
+                } else {
+                    btn.className = 'quiz-cat-btn bg-white hover:bg-emerald-50 text-slate-700 border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs transition';
+                }
+            });
+
+            const summaryBox = document.getElementById('quiz-summary-box');
+            if (summaryBox) summaryBox.classList.add('hidden');
+            document.getElementById('quiz-score-badge').textContent = `النتيجة: 0 / ${activeQuizQuestions.length}`;
+
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            container.innerHTML = activeQuizQuestions.map(function(item, qIdx) {
+                return `
+                <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200">
+                    <p class="font-bold text-emerald-950 text-sm sm:text-base mb-3">${qIdx + 1}. ${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map(function(opt, oIdx) {
+                            return `
+                            <button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt-btn w-full text-right px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-emerald-50 text-xs sm:text-sm font-medium transition">
+                                ${opt}
+                            </button>
+                        `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        document.getElementById('regenerate-quiz-btn')?.addEventListener('click', function() {
+            generateNewQuiz(currentQuizCategory);
+        });
+        document.getElementById('quiz-retry-new-btn')?.addEventListener('click', function() {
+            generateNewQuiz(currentQuizCategory);
+        });
+
+        // تفويض الأحداث العام لجميع الأزرار التفاعلية
+        document.addEventListener('click', function(e) {
+            const usoolBtn = e.target.closest('.usool-play-btn');
+            if (usoolBtn) {
+                const gIdx = parseInt(usoolBtn.dataset.usoolGroup, 10);
+                const iIdx = parseInt(usoolBtn.dataset.usoolItem, 10);
+                const item = usoolData[gIdx] && usoolData[gIdx].items[iIdx];
+                if (item) {
+                    playSequenceComparison(item.surahNum, item.ayah, item.surah, item.hafs, item.shubah, item.rule);
+                }
+                return;
+            }
+
+            const farshBtn = e.target.closest('.farsh-audio-btn');
+            if (farshBtn) {
+                const action = farshBtn.dataset.action;
+                const sNum = parseInt(farshBtn.dataset.surah, 10);
+                const dIdx = parseInt(farshBtn.dataset.diff, 10);
+                const sObj = fullSurahsList.find(function(s) { return s.num === sNum; });
+                const d = sObj && sObj.diffs[dIdx];
+                if (sObj && d) {
+                    if (action === 'hafs') {
+                        playQuranAyahRecitation(sObj.num, d.ayah, 'hafs', sObj.name, d.hafs, 'رواية حفص');
+                    } else if (action === 'shubah') {
+                        playQuranAyahRecitation(sObj.num, d.ayah, 'shubah', sObj.name, d.shubah, d.desc);
+                    } else if (action === 'compare') {
+                        playSequenceComparison(sObj.num, d.ayah, sObj.name, d.hafs, d.shubah, d.desc);
+                    }
+                }
+                return;
+            }
+
+            const labBtn = e.target.closest('.lab-compare-btn');
+            if (labBtn) {
+                const clipKey = labBtn.dataset.clipKey;
+                const mode = labBtn.dataset.playMode || 'compare';
+                const item = allAudioLabItems.find(function(x) { return x.clipKey === clipKey; });
+                if (item) {
+                    if (mode === 'hafs') {
+                        playQuranAyahRecitation(item.surahNum, item.ayah, 'hafs', item.surah, item.hafs, 'رواية حفص');
+                    } else if (mode === 'shubah') {
+                        playQuranAyahRecitation(item.surahNum, item.ayah, 'shubah', item.surah, item.shubah, item.desc);
+                    } else {
+                        playSequenceComparison(item.surahNum, item.ayah, item.surah, item.hafs, item.shubah, item.desc);
+                    }
+                }
+                return;
+            }
+
+            const surahChipBtn = e.target.closest('.surah-index-chip-btn');
+            if (surahChipBtn) {
+                const sNum = surahChipBtn.dataset.indexSurah;
+                const surahFilter = document.getElementById('textlab-surah-filter');
+                if (surahFilter && sNum) {
+                    surahFilter.value = sNum;
+                    populateTextLabFilters();
+                    renderTextLab();
+                }
+                return;
+            }
+
+            const quizCatBtn = e.target.closest('.quiz-cat-btn');
+            if (quizCatBtn) {
+                const cat = quizCatBtn.getAttribute('data-quiz-cat');
+                if (cat) {
+                    generateNewQuiz(cat);
+                }
+                return;
+            }
+
+            const quizBtn = e.target.closest('.quiz-opt-btn');
+            if (quizBtn) {
+                const qIdx = parseInt(quizBtn.dataset.q, 10);
+                const oIdx = parseInt(quizBtn.dataset.o, 10);
+                if (answeredSet.has(qIdx)) return;
+                answeredSet.add(qIdx);
+
+                const isCorrect = activeQuizQuestions[qIdx].correct === oIdx;
+                if (isCorrect) {
+                    quizScore++;
+                    quizBtn.classList.remove('bg-white', 'border-stone-300');
+                    quizBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700', 'font-bold');
+                } else {
+                    quizBtn.classList.remove('bg-white', 'border-stone-300');
+                    quizBtn.classList.add('bg-red-600', 'text-white', 'border-red-700');
+                    const parent = quizBtn.parentElement;
+                    const correctBtn = parent.querySelectorAll('.quiz-opt-btn')[activeQuizQuestions[qIdx].correct];
+                    if (correctBtn) {
+                        correctBtn.classList.remove('bg-white', 'border-stone-300');
+                        correctBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700', 'font-bold');
+                    }
+                }
+                document.getElementById('quiz-score-badge').textContent = `النتيجة: ${quizScore} / ${activeQuizQuestions.length}`;
+
+                if (answeredSet.size === activeQuizQuestions.length) {
+                    const summaryBox = document.getElementById('quiz-summary-box');
+                    const summaryTitle = document.getElementById('quiz-summary-title');
+                    const summaryText = document.getElementById('quiz-summary-text');
+                    if (summaryBox && summaryTitle && summaryText) {
+                        summaryBox.classList.remove('hidden');
+                        summaryTitle.textContent = quizScore >= 5 ? 'ممتاز! إتقان رائع لرواية الإمام شعبة' : (quizScore >= 3 ? 'جيد جداً! واصل المراجعة' : 'نتيجة طيبة، جرب نموذجاً جديداً لمزيد من التدريب');
+                        summaryText.textContent = `حصلت على ${quizScore} من ${activeQuizQuestions.length} إجابات صحيحة في هذا النموذج.`;
+                    }
+                }
+            }
+        });
+
+        // تهيئة المحتوى عند اكتمال تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUsool();
+            populateSurahSelects();
+            filterFarsh();
+            populateAudioLabFilters();
+            renderAudioLab();
+            populateTextLabFilters();
+            renderTextLab();
+            generateNewQuiz('all');
+            autoLoadEmbeddedAndHostedMedia();
+        });
+    </script>
+</body>
+</html>
