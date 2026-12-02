@@ -354,6 +354,36 @@
         // مخزن المقاطع الصوتية وصور الرسم العثماني المرتبطة بمجلدات الاستضافة (./audio/ و ./images/)
         const uploadedShubahClips = {};
         const uploadedUthmaniImages = {};
+        let detectedAudioBasePath = './audio/';
+        let detectedImagesBasePath = './images/';
+
+        // معالج ذكي لتحميل الصور عند اختلاف الامتداد (.png / .jpg / .jpeg / .webp) أو اسم المجلد على GitHub
+        window.handleUthmaniImgError = function(imgEl, clipKey, side) {
+            const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
+            const sideVariants = side === 'shubah' ? ['shubah', 'shuabah', 'shoba'] : ['hafs'];
+            const basePaths = [detectedImagesBasePath, './images/', './', './assets/images/'];
+            const exts = ['png', 'jpg', 'jpeg', 'webp'];
+
+            const candidates = [];
+            for (const base of basePaths) {
+                for (const sVar of sideVariants) {
+                    for (const ext of exts) {
+                        const url = `${base}${clipKey}-${sVar}.${ext}`;
+                        if (!candidates.includes(url)) candidates.push(url);
+                    }
+                }
+            }
+
+            if (attempt < candidates.length) {
+                imgEl.dataset.attempt = String(attempt + 1);
+                imgEl.src = candidates[attempt];
+            } else {
+                // إخفاء الصورة المكسورة وإظهار بطاقة بديلة أنيقة بالخط العثماني
+                imgEl.style.display = 'none';
+                const fallbackBox = imgEl.nextElementSibling;
+                if (fallbackBox) fallbackBox.classList.remove('hidden');
+            }
+        };
 
         // تهيئة وتحميل مسارات الصور والصوتيات تلقائياً من مجلدات ./images/ و ./audio/ بجانب index.html
         async function autoLoadEmbeddedAndHostedMedia() {
@@ -362,19 +392,22 @@
 
             // التحقق الذكي من وجود الملفات داخل المجلدات الفرعية أو في الجذر مباشرة
             if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-                for (const path of ['./audio/', './']) {
+                for (const path of ['./audio/', './', './assets/audio/']) {
                     try {
                         const res = await fetch(`${path}002-051.mp3`, { method: 'HEAD' });
                         if (res.ok) { audioBasePath = path; break; }
                     } catch (e) {}
                 }
-                for (const path of ['./images/', './']) {
+                for (const path of ['./images/', './', './assets/images/']) {
                     try {
                         const res = await fetch(`${path}002-051-hafs.png`, { method: 'HEAD' });
                         if (res.ok) { imagesBasePath = path; break; }
                     } catch (e) {}
                 }
             }
+
+            detectedAudioBasePath = audioBasePath;
+            detectedImagesBasePath = imagesBasePath;
 
             fullQuranAtlasIndex.forEach(function(key) {
                 const parts = key.split('-');
@@ -628,10 +661,65 @@
                 { ayah: "١٧٤", hafs: "وَرِضْوَانٍ", shubah: "وَرُضْوَانٍ", desc: "ضم الراء" },
                 { ayah: "١٨٧", hafs: "لَتُبَيِّنُنَّهُ وَلَا تَكْتُمُونَهُ", shubah: "لَيُبَيِّنُنَّهُ وَلَا يَكْتُمُونَهُ", desc: "بياء الغيبة بدل التاء فيهما" }
             ],
+            4: [
+                { ayah: "١٠", hafs: "وَسَيَصْلَوْنَ", shubah: "وَسَيُصْلَوْنَ", desc: "بضم الياء مبنياً للمفعول" },
+                { ayah: "١١", hafs: "يُوصِيكُمُ / يُوصَىٰ", shubah: "يُوصِيكُمُ / يُوصِي", desc: "كسر الصاد في (يوصي) مبنياً للفاعل" },
+                { ayah: "١٥", hafs: "يَأْتِينَ الْفَاحِشَةَ", shubah: "يَاتِينَ الْفَاحِشَةَ", desc: "إبدال الهمزة ألفاً" },
+                { ayah: "١٩", hafs: "مُبَيِّنَةٍ", shubah: "مُبَيَّنَةٍ", desc: "بفتح الياء المشددة" },
+                { ayah: "٢٤", hafs: "وَالْمُحْصَنَاتُ", shubah: "وَالْمُحْصِنَاتُ", desc: "بكسر الصاد" },
+                { ayah: "٢٥", hafs: "فَإِذَا أُحْصِنَّ", shubah: "فَإِذَا أَحْصَنَّ", desc: "بفتح الهمزة والصاد" },
+                { ayah: "٥٨", hafs: "نِعِمَّا يَعِظُكُم", shubah: "نِعْمَّا يَعِظُكُم", desc: "بإسكان العين واختلاس حركتها" },
+                { ayah: "٧٣", hafs: "لَّم تَكُن بَيْنَكُمْ", shubah: "لَّم يَكُن بَيْنَكُمْ", desc: "بياء التذكير بدل التاء" },
+                { ayah: "٩٤", hafs: "السَّلَامَ", shubah: "السَّلَمَ", desc: "بحذف الألف بعد اللام" },
+                { ayah: "١١٥", hafs: "نُوَلِّهِ / وَنُصْلِهِ", shubah: "نُوَلِّهْ / وَنُصْلِهْ", desc: "بإسكان الهاء فيهما" },
+                { ayah: "١٢٤", hafs: "يَدْخُلُونَ", shubah: "يُدْخَلُونَ", desc: "بضم الياء وفتح الخاء" },
+                { ayah: "١٥٢", hafs: "سَوْفَ يُؤْتِيهِمْ", shubah: "سَوْفَ نُؤْتِيهِمْ", desc: "بنون العظمة بدل الياء" },
+                { ayah: "١٥٤", hafs: "لَّا تَعْدُوا", shubah: "لَّا تَعَدُّوا", desc: "بفتح العين وتشديد الدال" }
+            ],
             5: [
-                { ayah: "٦", hafs: "وَأَرْجُلَكُمْ", shubah: "وَأَرْجُلِكُمْ", desc: "كسر اللام عطفاً على المجرور" }
+                { ayah: "٢", hafs: "شَنَآنُ", shubah: "شَنْآنُ", desc: "بإسكان النون" },
+                { ayah: "٦", hafs: "وَأَرْجُلَكُمْ", shubah: "وَأَرْجُلِكُمْ", desc: "كسر اللام عطفاً على المجرور" },
+                { ayah: "٨", hafs: "شَنَآنُ", shubah: "شَنْآنُ", desc: "بإسكان النون" },
+                { ayah: "١٦", hafs: "رِضْوَانَهُ", shubah: "رُضْوَانَهُ", desc: "بضم الراء" },
+                { ayah: "٢٨", hafs: "بِإِثْمِى", shubah: "بِإِثْمِىْ", desc: "بإسكان ياء الإضافة" },
+                { ayah: "٥٤", hafs: "يَرْتَدَّ", shubah: "يَرْتَدِدْ", desc: "بفك الإدغام وكسر الدال الأولى" },
+                { ayah: "٥٧", hafs: "هَزُوًا", shubah: "هُزُؤًا", desc: "بالهمز بدلاً من الواو" },
+                { ayah: "٥٨", hafs: "هُزُوًا", shubah: "هُزُؤًا", desc: "بالهمز بدلاً من الواو" },
+                { ayah: "٦٧", hafs: "رِسَالَتَهُ", shubah: "رِسَالَاتِهِ", desc: "بالجمع وكسر التاء والهاء" },
+                { ayah: "٨٩", hafs: "عَقَّدتُّمُ", shubah: "عَقَدتُّمُ", desc: "بتخفيف القاف" },
+                { ayah: "١٠٧", hafs: "اسْتَحَقَّ", shubah: "اسْتُحِقَّ", desc: "بضم التاء وكسر الحاء مبنياً للمفعول" },
+                { ayah: "١٠٩", hafs: "الْغُيُوبِ", shubah: "الْغِيُوبِ", desc: "بكسر الغين" },
+                { ayah: "١١٦", hafs: "الْغُيُوبِ", shubah: "الْغِيُوبِ", desc: "بكسر الغين" }
+            ],
+            6: [
+                { ayah: "١٦", hafs: "يُصْرَفْ", shubah: "يَصْرِفْ", desc: "بفتح الياء وكسر الراء" },
+                { ayah: "٢٣", hafs: "فِتْنَتُهُمْ", shubah: "فِتْنَتَهُمْ", desc: "بنصب التاء" },
+                { ayah: "٢٧", hafs: "وَلَا نُكَذِّبَ / وَنَكُونَ", shubah: "وَلَا نُكَذِّبُ / وَنَكُونُ", desc: "بالرفع فيهما" },
+                { ayah: "٣٢", hafs: "وَلَلدَّارُ الْآخِرَةُ", shubah: "وَلَدَارُ الْآخِرَةِ", desc: "بلام واحدة مخففة وخفض (الآخرة)" },
+                { ayah: "٥٥", hafs: "سَبِيلُ الْمُجْرِمِينَ", shubah: "سَبِيلَ الْمُجْرِمِينَ", desc: "بنصب اللام" },
+                { ayah: "٦٣", hafs: "أَنجَانَا", shubah: "أَنجَيْنَا", desc: "بالياء الساكنة" },
+                { ayah: "٧٦", hafs: "رَءَا كَوْكَبًا", shubah: "رَٮٰ كَوْكَبًا", desc: "بإمالة الراء والألف" },
+                { ayah: "٧٧", hafs: "رَءَا الْقَمَرَ", shubah: "رَٮٰ الْقَمَرَ", desc: "بإمالة الراء وصلاً ووقفاً" },
+                { ayah: "٧٨", hafs: "رَءَا الشَّمْسَ", shubah: "رَٮٰ الشَّمْسَ", desc: "بإمالة الراء" },
+                { ayah: "٧٩", hafs: "وَجْهِىَ لِلَّذِى", shubah: "وَجْهِىْ لِلَّذِى", desc: "بإسكان ياء الإضافة" },
+                { ayah: "٨٥", hafs: "وَزَكَرِيَّا", shubah: "وَزَكَرِيَّاءُ", desc: "بزيادة همزة مضمومة بعد الألف" },
+                { ayah: "٩٢", hafs: "وَلِتُنذِرَ", shubah: "وَلِيُنذِرَ", desc: "بياء الغيبة بدل التاء" },
+                { ayah: "٩٤", hafs: "بَيْنَكُمْ", shubah: "بَيْنُكُمْ", desc: "برفع النون" },
+                { ayah: "٩٥", hafs: "الْمَيِّتِ / الْمَيِّتَ", shubah: "الْمَيْتِ / الْمَيْتَ", desc: "بتخفيف الياء وإسكانها" },
+                { ayah: "١٠٩", hafs: "أَنَّهَا إِذَا جَاءَتْ", shubah: "إِنَّهَا إِذَا جَاءَتْ", desc: "بكسر الهمزة" },
+                { ayah: "١١٤", hafs: "مُنزَلًا", shubah: "مُنَزَّلًا", desc: "بفتح النون وتشديد الزاي" },
+                { ayah: "١١٩", hafs: "يَضِلُّونَ", shubah: "يُضِلُّونَ", desc: "بضم الياء" },
+                { ayah: "١٢٤", hafs: "رِسَالَتَهُ", shubah: "رِسَالَاتِهِ", desc: "بالجمع وكسر التاء والهاء" },
+                { ayah: "١٢٥", hafs: "حَرَجًا", shubah: "حَرِجًا", desc: "بكسر الراء" },
+                { ayah: "١٢٨", hafs: "يَحْشُرُهُمْ", shubah: "نَحْشُرُهُمْ", desc: "بنون العظمة" },
+                { ayah: "١٣٥", hafs: "مَكَانَتِكُمْ", shubah: "مَكَانَاتِكُمْ", desc: "بالجمع" },
+                { ayah: "١٣٧", hafs: "زَيَّنَ / قَتْلَ أَوْلَادِهِمْ شُرَكَاؤُهُمْ", shubah: "زُيِّنَ / قَتْلُ أَوْلَادَهُمْ شُرَكَائِهِمْ", desc: "ببناء الفعل للمفعول ورفع (قتل) ونصب (أولادهم) وخفض (شركائهم)" },
+                { ayah: "١٣٩", hafs: "مَيْتَةً", shubah: "مَيْتَةٌ", desc: "بالرفع" },
+                { ayah: "١٤٢", hafs: "خُطُوَاتِ", shubah: "خُطْوَاتِ", desc: "بإسكان الطاء" },
+                { ayah: "١٥٢", hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", desc: "بتشديد الذال" }
             ],
             7: [
+                { ayah: "١٢٣", hafs: "ءَامَنتُمْ", shubah: "أَءَامَنتُمْ", desc: "بزيادة همزة استفهام محققة" },
                 { ayah: "١٩٠", hafs: "شُرَكَاءَ", shubah: "شِرْكًا", desc: "بكسر الشين وسكون الراء وتنوين الكاف بالنصب" }
             ],
             11: [
@@ -650,20 +738,13 @@
             109: [
                 { ayah: "٦", hafs: "وَلِىَ دِينِ", shubah: "وَلِىْ دِينِ", desc: "إسكان ياء الإضافة" }
             ],
+            111: [
+                { ayah: "٤", hafs: "حَمَّالَةَ الْحَطَبِ", shubah: "حَمَّالَةُ الْحَطَبِ", desc: "برفع التاء بالضمة" }
+            ],
             112: [
                 { ayah: "٤", hafs: "كُفُوًا أَحَدٌ", shubah: "كُفُؤًا أَحَدٌ", desc: "إبدال الواو همزة" }
             ]
         };
-
-        // بناء القائمة الكاملة للسور الـ 114 لجدول فرش الحروف
-        const fullSurahsList = [];
-        for (let s = 1; s <= 114; s++) {
-            fullSurahsList.push({
-                num: s,
-                name: allSurahNames[s],
-                diffs: surahsFarshData[s] || []
-            });
-        }
 
         // قائمة الفهرس الكامل لجميع مواضع الخلاف في المصحف الشريف (540 موضعاً مفهرسة برمز السورة والآية)
         const fullQuranAtlasIndex = [
@@ -881,6 +962,42 @@
             "112-004"
         ];
 
+        // بناء القائمة الكاملة للسور الـ 114 لجدول فرش الحروف مع دمج الفهرس الكامل (540 موضعاً) تلقائياً
+        const fullSurahsList = [];
+        for (let s = 1; s <= 114; s++) {
+            const explicitDiffs = surahsFarshData[s] ? surahsFarshData[s].slice() : [];
+            const atlasKeysForSurah = fullQuranAtlasIndex.filter(function(key) {
+                return parseInt(key.split('-')[0], 10) === s;
+            });
+
+            atlasKeysForSurah.forEach(function(key) {
+                const aNum = parseInt(key.split('-')[1], 10);
+                const exists = explicitDiffs.some(function(d) {
+                    return parseFirstAyahNumber(d.ayah) === aNum;
+                });
+                if (!exists) {
+                    explicitDiffs.push({
+                        ayah: String(aNum),
+                        hafs: `موضع الآية ${aNum} (حفص)`,
+                        shubah: `موضع الآية ${aNum} (شعبة)`,
+                        desc: `موضع خلاف بين روايتي حفص وشعبة في سورة ${allSurahNames[s]} - آية ${aNum} (راجع لوحة الرسم العثماني والمقارنة الصوتية ${key})`,
+                        isAtlasGenerated: true
+                    });
+                }
+            });
+
+            explicitDiffs.sort(function(a, b) {
+                return parseFirstAyahNumber(a.ayah) - parseFirstAyahNumber(b.ayah);
+            });
+
+            surahsFarshData[s] = explicitDiffs;
+            fullSurahsList.push({
+                num: s,
+                name: allSurahNames[s],
+                diffs: explicitDiffs
+            });
+        }
+
         function populateTextLabFilters() {
             const surahFilter = document.getElementById('textlab-surah-filter');
             const chipsContainer = document.getElementById('uthmani-surah-index-chips');
@@ -994,7 +1111,8 @@
                     const descText = farshMatch ? farshMatch.desc : 'مقارنة الرسم والتشكيل بين مصحفي حفص وشعبة';
 
                     // شريط تظليل الكلمة التي وقع فيها الاختلاف بين الروايتين
-                    const hafsHighlightBadge = farshMatch
+                    const hasExplicitWords = farshMatch && !farshMatch.isAtlasGenerated;
+                    const hafsHighlightBadge = hasExplicitWords
                         ? `<span class="bg-amber-100 text-amber-950 border border-amber-400 px-3 py-0.5 rounded-lg text-xs font-extrabold shadow-2xs flex items-center gap-1.5">
                                <i class="fas fa-highlighter text-amber-600 text-[10px]"></i> الكلمة المختلف فيها:
                                <mark class="bg-amber-300/90 text-slate-950 px-2 py-0.5 rounded font-amiri text-base font-bold">${farshMatch.hafs}</mark>
@@ -1003,7 +1121,7 @@
                                <i class="fas fa-highlighter text-amber-600 ml-1"></i> موضع الخلاف: آية ${item.aNum}
                            </span>`;
 
-                    const shubahHighlightBadge = farshMatch
+                    const shubahHighlightBadge = hasExplicitWords
                         ? `<span class="bg-emerald-100 text-emerald-950 border border-emerald-400 px-3 py-0.5 rounded-lg text-xs font-extrabold shadow-2xs flex items-center gap-1.5">
                                <i class="fas fa-highlighter text-emerald-700 text-[10px]"></i> الكلمة المختلف فيها:
                                <mark class="bg-amber-300 text-emerald-950 px-2 py-0.5 rounded font-amiri text-base font-bold ring-1 ring-amber-500">${farshMatch.shubah}</mark>
@@ -1021,7 +1139,7 @@
                                 </span>
                                 <span class="text-xs font-bold text-slate-700">${descText}</span>
                             </div>
-                            <button type="button" onclick="playSequenceComparison(${sNum}, '${item.aNum}', '${sName}', '${farshMatch ? farshMatch.hafs : ''}', '${farshMatch ? farshMatch.shubah : ''}', '${descText}')" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold px-3 py-1.5 rounded-xl text-xs transition inline-flex items-center gap-1.5 shadow-xs">
+                            <button type="button" onclick="playSequenceComparison(${sNum}, '${item.aNum}', '${sName}', '${hasExplicitWords ? farshMatch.hafs : 'الآية ' + item.aNum}', '${hasExplicitWords ? farshMatch.shubah : 'الآية ' + item.aNum}', '${descText}')" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold px-3 py-1.5 rounded-xl text-xs transition inline-flex items-center gap-1.5 shadow-xs">
                                 <i class="fas fa-volume-up"></i> مقارنة صوتية
                             </button>
                         </div>
@@ -1035,8 +1153,12 @@
                                     </span>
                                     ${hafsHighlightBadge}
                                 </div>
-                                <div class="flex items-center justify-center bg-white rounded-xl p-2 min-h-[95px]">
-                                    <img src="${imgEntry.hafsUrl}" alt="رسم مصحف حفص ${item.clipKey}" loading="lazy" class="max-w-full h-auto rounded-lg object-contain">
+                                <div class="flex flex-col items-center justify-center bg-white rounded-xl p-2 min-h-[95px]">
+                                    <img src="${imgEntry.hafsUrl}" onerror="handleUthmaniImgError(this, '${item.clipKey}', 'hafs')" alt="رسم مصحف حفص ${item.clipKey}" loading="lazy" class="max-w-full h-auto rounded-lg object-contain">
+                                    <div class="hidden text-center p-3 bg-stone-50 rounded-xl border border-dashed border-stone-300 w-full">
+                                        <div class="quran-text text-xl text-slate-900 font-bold mb-1">${hasExplicitWords ? farshMatch.hafs : `سورة ${sName} - الآية ${item.aNum}`}</div>
+                                        <div class="text-[11px] text-slate-500">تأكد من رفع ملف الصورة <code dir="ltr" class="bg-stone-200 px-1 rounded">${item.clipKey}-hafs.png</code> داخل مجلد <code dir="ltr" class="bg-stone-200 px-1 rounded">images/</code></div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -1048,8 +1170,12 @@
                                     </span>
                                     ${shubahHighlightBadge}
                                 </div>
-                                <div class="flex items-center justify-center bg-white rounded-xl p-2 min-h-[95px]">
-                                    <img src="${imgEntry.shubahUrl}" alt="رسم مصحف شعبة ${item.clipKey}" loading="lazy" class="max-w-full h-auto rounded-lg object-contain">
+                                <div class="flex flex-col items-center justify-center bg-white rounded-xl p-2 min-h-[95px]">
+                                    <img src="${imgEntry.shubahUrl}" onerror="handleUthmaniImgError(this, '${item.clipKey}', 'shubah')" alt="رسم مصحف شعبة ${item.clipKey}" loading="lazy" class="max-w-full h-auto rounded-lg object-contain">
+                                    <div class="hidden text-center p-3 bg-emerald-50/70 rounded-xl border border-dashed border-emerald-300 w-full">
+                                        <div class="quran-text text-xl text-emerald-950 font-bold mb-1">${hasExplicitWords ? farshMatch.shubah : `سورة ${sName} - الآية ${item.aNum}`}</div>
+                                        <div class="text-[11px] text-emerald-800">تأكد من رفع ملف الصورة <code dir="ltr" class="bg-emerald-100 px-1 rounded">${item.clipKey}-shubah.png</code> داخل مجلد <code dir="ltr" class="bg-emerald-100 px-1 rounded">images/</code></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1229,16 +1355,17 @@
             const farshMatch = (surahsFarshData[sNum] || []).find(function(d) {
                 return parseFirstAyahNumber(d.ayah) === aNum;
             });
+            const hasExplicit = Boolean(farshMatch && !farshMatch.isAtlasGenerated);
             return {
                 clipKey: clipKey,
                 surahNum: sNum,
                 ayahNum: aNum,
                 surah: sName,
                 ayah: farshMatch ? farshMatch.ayah : String(aNum),
-                hafs: farshMatch ? farshMatch.hafs : `الآية ${aNum} (حفص)`,
-                shubah: farshMatch ? farshMatch.shubah : `الآية ${aNum} (شعبة)`,
-                desc: farshMatch ? farshMatch.desc : `موضع خلاف بين روايتي حفص وشعبة في سورة ${sName} - الآية ${aNum} (رمز المقطع: ${clipKey}.mp3).`,
-                hasDetails: Boolean(farshMatch)
+                hafs: hasExplicit ? farshMatch.hafs : `الآية ${aNum} (حفص)`,
+                shubah: hasExplicit ? farshMatch.shubah : `الآية ${aNum} (شعبة)`,
+                desc: hasExplicit ? farshMatch.desc : `موضع خلاف بين روايتي حفص وشعبة في سورة ${sName} - الآية ${aNum} (رمز المقطع: ${clipKey}.mp3).`,
+                hasDetails: hasExplicit
             };
         });
 
