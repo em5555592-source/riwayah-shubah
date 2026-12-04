@@ -64,8 +64,9 @@
                     <p class="text-emerald-100 text-sm sm:text-base mt-2">
                         تأليف فضيلة الشيخ <strong class="text-white">محمد نبهان بن حسين مصري</strong> رحمه الله - أستاذ القرآن والقراءات بجامعة أم القرى
                     </p>
-                    <p class="text-amber-200/95 text-xs sm:text-sm mt-2 inline-flex items-center gap-2 bg-emerald-950/60 border border-amber-400/30 px-3.5 py-1.5 rounded-full">
-                        <i class="fas fa-code text-amber-400"></i> جمع وبرمجة: <strong class="text-white">أ/ عماد جابر محمد</strong> — نسألكم الدعاء
+                    <p class="text-amber-200/95 text-xs sm:text-sm mt-2 inline-flex flex-wrap items-center justify-center md:justify-start gap-1.5 bg-emerald-950/60 border border-amber-400/30 px-3.5 py-1.5 rounded-2xl sm:rounded-full">
+                        <span><i class="fas fa-code text-amber-400 ml-1"></i> جمع وبرمجة: <strong class="text-white">أ/ عماد جابر محمد</strong></span>
+                        <span>— نسألكم الدعاء لي ولوالدي وجميع موتى المسلمين</span>
                     </p>
                 </div>
                 <div class="flex flex-wrap justify-center gap-3">
@@ -74,11 +75,11 @@
                         <div class="text-xs text-emerald-200">سورة مفهرسة</div>
                     </div>
                     <div class="bg-emerald-950/70 border border-emerald-700/60 px-4 py-3 rounded-2xl text-center">
-                        <div id="loaded-clips-counter" class="text-amber-400 font-bold text-xl">540</div>
+                        <div id="loaded-clips-counter" class="text-amber-400 font-bold text-xl">0</div>
                         <div class="text-xs text-emerald-200">موضع مقارنة</div>
                     </div>
                     <div class="bg-emerald-950/70 border border-emerald-700/60 px-4 py-3 rounded-2xl text-center">
-                        <div id="loaded-images-counter" class="text-amber-400 font-bold text-xl">1080</div>
+                        <div id="loaded-images-counter" class="text-amber-400 font-bold text-xl">0</div>
                         <div class="text-xs text-emerald-200">لوحة رسم عثماني</div>
                     </div>
                 </div>
@@ -88,25 +89,25 @@
 
     <!-- شريط التبويبات -->
     <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-2 sm:px-4">
-            <div class="flex overflow-x-auto gap-1.5 py-2.5 no-scrollbar">
-                <button type="button" data-tab="intro" onclick="switchTab('intro')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 bg-emerald-900 text-amber-300 border-amber-400 shadow-sm transition flex items-center gap-2">
-                    <i class="fas fa-feather-pointed"></i> المقدمة والتراجم والإسناد
+        <div class="max-w-7xl mx-auto px-1.5 sm:px-4">
+            <div class="flex flex-wrap sm:flex-nowrap sm:overflow-x-auto justify-center sm:justify-start gap-1 sm:gap-1.5 py-2 no-scrollbar">
+                <button type="button" data-tab="intro" onclick="switchTab('intro')" class="tab-btn whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold border-b-2 bg-emerald-900 text-amber-300 border-amber-400 shadow-sm transition flex items-center gap-1 sm:gap-2">
+                    <i class="fas fa-feather-pointed text-[10px] sm:text-sm"></i> <span>المقدمة والتراجم</span>
                 </button>
-                <button type="button" data-tab="usool" onclick="switchTab('usool')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
-                    <i class="fas fa-layer-group"></i> أصول الرواية
+                <button type="button" data-tab="usool" onclick="switchTab('usool')" class="tab-btn whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-1 sm:gap-2">
+                    <i class="fas fa-layer-group text-[10px] sm:text-sm"></i> <span>أصول الرواية</span>
                 </button>
-                <button type="button" data-tab="farsh" onclick="switchTab('farsh')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
-                    <i class="fas fa-table-list"></i> فرش الحروف (114 سورة)
+                <button type="button" data-tab="farsh" onclick="switchTab('farsh')" class="tab-btn whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-1 sm:gap-2">
+                    <i class="fas fa-table-list text-[10px] sm:text-sm"></i> <span>فرش السور (114)</span>
                 </button>
-                <button type="button" data-tab="audiolab" onclick="switchTab('audiolab')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
-                    <i class="fas fa-headphones-simple"></i> مختبر المقارنة الصوتية
+                <button type="button" data-tab="audiolab" onclick="switchTab('audiolab')" class="tab-btn whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-1 sm:gap-2">
+                    <i class="fas fa-headphones-simple text-[10px] sm:text-sm"></i> <span>المقارنة الصوتية</span>
                 </button>
-                <button type="button" data-tab="textlab" onclick="switchTab('textlab')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
-                    <i class="fas fa-images"></i> فهرس لوحات الرسم العثماني (540 موضعاً)
+                <button type="button" data-tab="textlab" onclick="switchTab('textlab')" class="tab-btn whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-1 sm:gap-2">
+                    <i class="fas fa-images text-[10px] sm:text-sm"></i> <span id="textlab-tab-label">الرسم العثماني</span>
                 </button>
-                <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-2">
-                    <i class="fas fa-circle-question"></i> اختبر معلوماتك
+                <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="tab-btn whitespace-nowrap px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold border-b-2 text-slate-700 hover:bg-stone-100 border-transparent transition flex items-center gap-1 sm:gap-2">
+                    <i class="fas fa-circle-question text-[10px] sm:text-sm"></i> <span>اختبر معلوماتك</span>
                 </button>
             </div>
         </div>
@@ -209,36 +210,31 @@
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-emerald-950 font-amiri">مختبر المقارنة الصوتية (جميع مواضع المصحف)</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">استمع وقارن بين نطق رواية حفص ورواية شعبة متتابعين لجميع المواضع الـ 540 في المصحف الشريف.</p>
+                        <h2 class="text-2xl font-bold text-emerald-950 font-amiri">مختبر المقارنة الصوتية (مواضع فرش السور)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">استمع وقارن بين نطق رواية حفص ورواية شعبة متتابعين لجميع المواضع المعتمدة في جداول فرش السور.</p>
                     </div>
                     <span id="audiolab-total-badge" class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-extrabold self-start">
                         <i class="fas fa-headphones text-emerald-700"></i> المواضع المعروضة: 0
                     </span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <select id="audiolab-surah-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700"></select>
-                    <select id="audiolab-status-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700">
-                        <option value="all">جميع المواضع المفهرسة (540 موضعاً)</option>
-                        <option value="detailed">المواضع ذات التوجيه النصي المفصل</option>
-                        <option value="uploaded">المواضع ذات المقاطع الصوتية المدمجة (MP3)</option>
-                    </select>
-                    <input type="text" id="audiolab-search" placeholder="ابحث برقم الموضع 002-051 أو اسم السورة..." class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-hidden focus:border-emerald-700">
+                    <input type="text" id="audiolab-search" placeholder="ابحث برقم الآية أو اسم السورة أو الكلمة..." class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-hidden focus:border-emerald-700">
                 </div>
             </div>
             <div id="audio-lab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- 5. تبويب فهرس لوحات الرسم العثماني (540 موضعاً) -->
+        <!-- 5. تبويب فهرس لوحات الرسم العثماني -->
         <section id="tab-textlab" class="tab-content hidden space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-4">
                     <div>
                         <h2 class="text-2xl font-bold text-emerald-950 font-amiri">فهرس لوحات الرسم العثماني للمصحفين (حفص وشعبة)</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">مقارنة بصرية مباشرة بلوحات الرسم العثماني الأصلية مع تظليل الكلمات التي وقع فيها الخلاف بين الروايتين.</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">مقارنة بصرية مباشرة بلوحات الرسم العثماني الأصلية لجميع مواضع فرش السور مع تظليل الكلمات المختلف فيها.</p>
                     </div>
                     <span id="atlas-total-badge" class="text-xs font-extrabold text-emerald-900 bg-amber-100 border border-amber-300 px-3.5 py-2 rounded-xl self-start">
-                        <i class="fas fa-layer-group text-emerald-700 ml-1"></i> المواضع المصورة: 540 موضعاً
+                        <i class="fas fa-layer-group text-emerald-700 ml-1"></i> المواضع المصورة: 0 موضعاً
                     </span>
                 </div>
 
@@ -252,12 +248,8 @@
                 </div>
 
                 <!-- أدوات تصفية اللوحات -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <select id="textlab-surah-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700"></select>
-                    <select id="textlab-type-filter" class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 focus:outline-hidden focus:border-emerald-700">
-                        <option value="all">جميع اللوحات المصورة</option>
-                        <option value="with-notes">المواضع ذات الشرح التفصيلي</option>
-                    </select>
                     <input type="text" id="textlab-search" placeholder="ابحث برقم الآية أو اسم السورة أو الكلمة..." class="bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-hidden focus:border-emerald-700">
                 </div>
             </div>
@@ -310,7 +302,7 @@
     <footer class="max-w-7xl mx-auto px-4 mt-8 mb-4">
         <div class="bg-white rounded-2xl p-5 shadow-xs border border-stone-200 text-center space-y-1.5">
             <p class="text-sm font-bold text-emerald-950">
-                <i class="fas fa-laptop-code text-amber-600 ml-1"></i> جمع وبرمجة: <span class="text-emerald-800">أ/ عماد جابر محمد</span> — <span class="text-amber-700">نسألكم الدعاء</span>
+                <i class="fas fa-laptop-code text-amber-600 ml-1"></i> جمع وبرمجة: <span class="text-emerald-800">أ/ عماد جابر محمد</span> — <span class="text-amber-700">نسألكم الدعاء لي ولوالدي وجميع موتى المسلمين</span>
             </p>
             <p class="text-xs text-slate-500">
                 المادة العلمية مستفادة من كتاب «الرياش في رواية الإمام شعبة بن عياش» لفضيلة الشيخ محمد نبهان بن حسين مصري رحمه الله
@@ -383,51 +375,6 @@
                 if (fallbackBox) fallbackBox.classList.remove('hidden');
             }
         };
-
-        // تهيئة وتحميل مسارات الصور والصوتيات تلقائياً من مجلدات ./images/ و ./audio/ بجانب index.html
-        async function autoLoadEmbeddedAndHostedMedia() {
-            let audioBasePath = './audio/';
-            let imagesBasePath = './images/';
-
-            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-                for (const path of ['./audio/', './', './assets/audio/']) {
-                    try {
-                        const res = await fetch(`${path}002-051.mp3`, { method: 'HEAD' });
-                        if (res.ok) { audioBasePath = path; break; }
-                    } catch (e) {}
-                }
-                for (const path of ['./images/', './', './assets/images/']) {
-                    try {
-                        const res = await fetch(`${path}002-051-hafs.png`, { method: 'HEAD' });
-                        if (res.ok) { imagesBasePath = path; break; }
-                    } catch (e) {}
-                }
-            }
-
-            detectedAudioBasePath = audioBasePath;
-            detectedImagesBasePath = imagesBasePath;
-
-            fullQuranAtlasIndex.forEach(function(key) {
-                const parts = key.split('-');
-                uploadedShubahClips[key] = `${audioBasePath}${key}.mp3`;
-                uploadedUthmaniImages[key] = {
-                    key: key,
-                    surahNum: parseInt(parts[0], 10),
-                    ayahNum: parseInt(parts[1], 10),
-                    isDirectUrl: true,
-                    hafsUrl: `${imagesBasePath}${key}-hafs.png`,
-                    shubahUrl: `${imagesBasePath}${key}-shubah.png`
-                };
-            });
-
-            document.getElementById('loaded-clips-counter').textContent = fullQuranAtlasIndex.length;
-            document.getElementById('loaded-images-counter').textContent = fullQuranAtlasIndex.length * 2;
-
-            filterFarsh();
-            renderAudioLab();
-            populateTextLabFilters();
-            renderTextLab();
-        }
 
         // بيانات أصول الرواية والكلمات المطردة الشاملة (مع مثال صوتي واحد وحصر بقية المواضع)
         const usoolChaptersData = [
@@ -806,139 +753,6 @@
             21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6
         ];
 
-        // الفهرس الكامل لجميع مواضع الخلاف المصورة والصوتية في المصحف الشريف (540 موضعاً)
-        const fullQuranAtlasIndex = [
-            "002-051", "002-067", "002-080", "002-085", "002-092", "002-102", "002-119", "002-124", "002-125", "002-140",
-            "002-143", "002-165", "002-168", "002-184", "002-185", "002-189", "002-197", "002-207", "002-208", "002-213",
-            "002-214", "002-219", "002-222", "002-231", "002-233", "002-246", "002-259", "002-260", "002-271", "002-284",
-            "003-013", "003-015", "003-020", "003-027", "003-030", "003-037", "003-038", "003-049", "003-075", "003-079",
-            "003-081", "003-115", "003-146", "003-154", "003-157", "003-158", "003-161", "003-162", "003-174", "003-180",
-            "004-010", "004-011", "004-015", "004-019", "004-024", "004-025", "004-029", "004-043", "004-066", "004-090",
-            "004-094", "004-102", "004-141", "004-152", "004-154", "004-162",
-            "005-002", "005-006", "005-016", "005-028", "005-045", "005-048", "005-053", "005-054", "005-057", "005-058",
-            "005-060", "005-067", "005-071", "005-089", "005-107", "005-109", "005-110", "005-116",
-            "006-023", "006-027", "006-032", "006-055", "006-057", "006-063", "006-076", "006-077", "006-078", "006-079",
-            "006-085", "006-091", "006-094", "006-095", "006-096", "006-105", "006-109", "006-111", "006-114", "006-115",
-            "006-119", "006-125", "006-135", "006-137", "006-138", "006-139", "006-142", "006-143", "006-144", "006-152",
-            "006-153", "006-159",
-            "007-003", "007-018", "007-032", "007-038", "007-043", "007-057", "007-058", "007-062", "007-068", "007-074",
-            "007-081", "007-105", "007-111", "007-113", "007-117", "007-123", "007-131", "007-137", "007-141", "007-146",
-            "007-148", "007-156", "007-164", "007-165", "007-176", "007-189",
-            "008-009", "008-017", "008-018", "008-035", "008-037", "008-042", "008-059", "008-060", "008-065", "008-066",
-            "008-068",
-            "009-012", "009-021", "009-037", "009-061", "009-066", "009-072", "009-078", "009-083", "009-090", "009-098",
-            "009-100", "009-107", "009-109", "009-110", "009-117", "009-126", "009-128",
-            "010-001", "010-002", "010-003", "010-016", "010-022", "010-023", "010-030", "010-031", "010-035", "010-045",
-            "010-058", "010-072", "010-081", "010-087", "010-089", "010-096", "010-100",
-            "011-001", "011-017", "011-024", "011-028", "011-029", "011-030", "011-036", "011-041", "011-042", "011-046",
-            "011-051", "011-066", "011-068", "011-070", "011-078", "011-081", "011-092", "011-093", "011-111", "011-121",
-            "012-001", "012-005", "012-012", "012-019", "012-023", "012-024", "012-028", "012-035", "012-045", "012-049",
-            "012-062", "012-063", "012-090", "012-109", "012-110",
-            "013-001", "013-004", "013-013", "013-016", "013-022", "013-031", "013-032", "013-033", "013-042",
-            "014-001", "014-002", "014-009", "014-022", "014-031", "014-037", "014-042",
-            "015-001", "015-008", "015-015", "015-044", "015-045", "015-054", "015-056", "015-065", "015-082",
-            "016-007", "016-017", "016-030", "016-043", "016-047", "016-066", "016-068", "016-076", "016-080", "016-085",
-            "016-086", "016-090", "016-127",
-            "017-001", "017-007", "017-010", "017-017", "017-038", "017-042", "017-057", "017-060", "017-067", "017-072",
-            "017-083", "017-093", "017-102",
-            "018-001", "018-019", "018-021", "018-034", "018-036", "018-042", "018-044", "018-047", "018-052", "018-053",
-            "018-056", "018-058", "018-067", "018-072", "018-074", "018-075", "018-077", "018-080", "018-086", "018-093",
-            "018-094", "018-095", "018-096", "018-098", "018-106",
-            "019-001", "019-002", "019-007", "019-008", "019-019", "019-023", "019-024", "019-025", "019-034", "019-051",
-            "019-066", "019-074",
-            "020-001", "020-010", "020-012", "020-018", "020-058", "020-061", "020-063", "020-069", "020-071", "020-077",
-            "020-087", "020-097", "020-119", "020-130",
-            "021-004", "021-007", "021-024", "021-025", "021-034", "021-036", "021-088", "021-089", "021-104", "021-112",
-            "022-009", "022-023", "022-025", "022-026", "022-036", "022-040", "022-044", "022-048", "022-058", "022-065",
-            "023-020", "023-027", "023-035", "023-052", "023-072", "023-082", "023-085", "023-087", "023-089", "023-110",
-            "023-112",
-            "024-001", "024-006", "024-007", "024-008", "024-009", "024-011", "024-015", "024-020", "024-021", "024-027",
-            "024-029", "024-031", "024-034", "024-035", "024-036", "024-044", "024-046", "024-055", "024-061",
-            "025-006", "025-017", "025-025", "025-027", "025-038", "025-041", "025-048", "025-058", "025-068", "025-075",
-            "026-001", "026-029", "026-045", "026-049", "026-057", "026-062", "026-109", "026-118", "026-127", "026-134",
-            "026-137", "026-145", "026-147", "026-149", "026-164", "026-180", "026-187", "026-193", "026-217",
-            "027-001", "027-007", "027-010", "027-022", "027-025", "027-036", "027-040", "027-052", "027-062", "027-063",
-            "027-067", "027-082", "027-093",
-            "028-001", "028-029", "028-031", "028-032", "028-034", "028-037", "028-048", "028-057", "028-071", "028-081",
-            "029-008", "029-012", "029-025", "029-028", "029-033", "029-041", "029-051", "029-053", "029-055",
-            "030-003", "030-004", "030-010", "030-019", "030-039", "030-046", "030-050", "030-054",
-            "031-006", "031-013", "031-016", "031-017", "031-020", "031-027",
-            "032-017", "032-026",
-            "033-004", "033-010", "033-013", "033-022", "033-030", "033-031", "033-033", "033-034", "033-040", "033-068",
-            "034-003", "034-005", "034-009", "034-014", "034-015", "034-017", "034-019", "034-023", "034-033", "034-040",
-            "034-047", "034-048",
-            "035-001", "035-008", "035-009", "035-018", "035-027", "035-033", "035-036", "035-040",
-            "036-001", "036-008", "036-014", "036-027", "036-029", "036-034", "036-035", "036-049", "036-052", "036-055",
-            "036-067", "036-068",
-            "037-006", "037-012", "037-016", "037-037", "037-053", "037-055", "037-068", "037-102", "037-123", "037-126",
-            "037-130", "037-155",
-            "038-003", "038-012", "038-023", "038-033", "038-042", "038-058", "038-069", "038-084",
-            "039-007", "039-009", "039-016", "039-023", "039-029", "039-038", "039-039", "039-056", "039-064",
-            "040-001", "040-005", "040-021", "040-026", "040-037", "040-040", "040-076",
-            "041-001", "041-009", "041-016", "041-029", "041-044", "041-047",
-            "042-001", "042-021", "042-030", "042-033", "042-052",
-            "043-001", "043-018", "043-019", "043-024", "043-033", "043-034", "043-038", "043-053", "043-057", "043-068",
-            "043-071", "043-088", "043-089",
-            "044-001", "044-025", "044-045", "044-052",
-            "045-001", "045-007", "045-009", "045-014", "045-021", "045-023", "045-035",
-            "046-001", "046-015", "046-016", "046-017", "046-024",
-            "047-004", "047-015", "047-018", "047-020", "047-028", "047-031", "047-038",
-            "048-009", "048-010", "048-015", "048-025", "048-029",
-            "049-006", "049-011", "049-014",
-            "050-003", "050-007", "050-023", "050-030", "050-041",
-            "051-015", "051-023", "051-049",
-            "052-021", "052-024", "052-028", "052-037",
-            "053-011", "053-013", "053-018", "053-026", "053-050", "053-051",
-            "054-006", "054-012", "054-026", "054-027",
-            "055-012", "055-022", "055-024", "055-035", "055-039", "055-056", "055-074",
-            "056-022", "056-023", "056-036", "056-047", "056-062", "056-065", "056-066", "056-089",
-            "057-007", "057-008", "057-009", "057-010", "057-013", "057-018", "057-020", "057-024", "057-027", "057-029",
-            "058-002", "058-008", "058-009", "058-011",
-            "059-002", "059-005", "059-008", "059-010", "059-014",
-            "060-001", "060-003", "060-010",
-            "061-006", "061-008", "061-012",
-            "062-009",
-            "063-004", "063-010",
-            "064-009", "064-016",
-            "065-001", "065-003", "065-004", "065-006", "065-008", "065-011",
-            "066-003", "066-004", "066-008", "066-012",
-            "067-016", "067-027", "067-028", "067-029",
-            "068-001", "068-014", "068-033", "068-042",
-            "069-003", "069-009", "069-019", "069-025", "069-042",
-            "070-011", "070-016", "070-038", "070-043", "070-044",
-            "071-006", "071-010", "071-023", "071-028",
-            "072-003", "072-004", "072-006", "072-016", "072-019", "072-020", "072-024",
-            "073-006", "073-020",
-            "074-005", "074-027", "074-031", "074-033", "074-040", "074-056",
-            "075-007", "075-017", "075-018", "075-027", "075-036", "075-037",
-            "076-004", "076-015", "076-016", "076-019", "076-021", "076-030", "076-031",
-            "077-011", "077-014", "077-033", "077-035", "077-041",
-            "078-014", "078-024", "078-028", "078-037",
-            "079-011", "079-040",
-            "080-003", "080-024",
-            "081-010", "081-024",
-            "082-009", "082-017", "082-018", "082-019",
-            "083-008", "083-014", "083-019", "083-031",
-            "084-011", "084-019",
-            "085-015", "085-022",
-            "086-002", "086-004",
-            "087-016",
-            "088-004", "088-011", "088-022",
-            "089-015", "089-016", "089-017", "089-018", "089-019", "089-020", "089-025", "089-026",
-            "090-006", "090-012", "090-014", "090-020",
-            "091-015",
-            "095-006",
-            "096-007",
-            "097-002", "097-004",
-            "098-006",
-            "100-008",
-            "101-003", "101-010",
-            "104-002", "104-003", "104-005", "104-008", "104-009",
-            "106-001", "106-002",
-            "109-006",
-            "111-004"
-        ];
-
         // أسماء سور القرآن الكريم الـ 114
         const allSurahNames = [
             "", "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
@@ -955,7 +769,7 @@
             "المسد", "الإخلاص", "الفلق", "الناس"
         ];
 
-        // الجداول التفصيلية لفرش السور من كتاب «الرياش»
+        // الجداول التفصيلية لفرش السور الـ 114 المعتمدة من كتاب «الرياش»
         const bookSurahFarshTables = {
             1: [],
             2: [
@@ -1743,388 +1557,38 @@
             114: []
         };
 
-        // قاموس الكلمات والتوجيهات التفصيلية لمواضع الخلاف
-        const detailedWordNotes = {
-            "002-051": { hafs: "ثُمَّ ٱتَّخَذتُمُ", shubah: "ثُمَّ ٱتَّخَتُّمُ", note: "أدغم الذال في التاء" },
-            "002-067": { hafs: "هُزُوًا", shubah: "هُزُؤًا", note: "بالهمز بدلاً من الواو" },
-            "002-080": { hafs: "أَتَّخَذتُمۡ", shubah: "أَتَّخَتُّمۡ", note: "أدغم الذال في التاء" },
-            "002-085": { hafs: "تَعۡمَلُونَ", shubah: "يَعۡمَلُونَ", note: "بياء الغيبة بدل التاء" },
-            "002-092": { hafs: "ثُمَّ ٱتَّخَذتُمُ", shubah: "ثُمَّ ٱتَّخَتُّمُ", note: "أدغم الذال في التاء" },
-            "002-102": { hafs: "وَلَٰكِنَّ ٱلشَّيَٰطِينَ", shubah: "وَلَٰكِنِ ٱلشَّيَٰطِينُ", note: "تخفيف النون ورفع النون في الشياطين" },
-            "002-119": { hafs: "وَلَا تُسۡـَٔلُ", shubah: "وَلَا تَسۡـَٔلۡ", note: "فتح التاء وجزم اللام على النهي" },
-            "002-124": { hafs: "عَهۡدِي ٱلظَّٰلِمِينَ", shubah: "عَهۡدِيَ ٱلظَّٰلِمِينَ", note: "فتح الياء في عهدي" },
-            "002-125": { hafs: "بَيۡتِيَ لِلطَّآئِفِينَ", shubah: "بَيۡتِيۡ لِلطَّآئِفِينَ", note: "إسكان الياء في بيتي" },
-            "002-140": { hafs: "أَمۡ تَقُولُونَ", shubah: "أَمۡ يَقُولُونَ", note: "بياء الغيبة بدل التاء" },
-            "002-143": { hafs: "رَءُوفٌ", shubah: "رَءُفٌ", note: "حذف الواو" },
-            "002-165": { hafs: "يَرَى ٱلَّذِينَ", shubah: "تَرَى ٱلَّذِينَ", note: "بالتاء على الخطاب" },
-            "002-168": { hafs: "خُطُوَٰتِ", shubah: "خُطۡوَٰتِ", note: "إسكان الطاء" },
-            "002-184": { hafs: "فِدۡيَةٌ طَعَامُ", shubah: "فِدۡيَةُ طَعَامِ", note: "بالإضافة دون تنوين" },
-            "002-185": { hafs: "وَلِتُكۡمِلُواْ", shubah: "وَلِتُكَمِّلُواْ", note: "فتح الكاف وشدد الميم" },
-            "002-189": { hafs: "ٱلۡبُيُوتَ", shubah: "ٱلۡبِيُوتَ", note: "كسر الباء" },
-            "002-197": { hafs: "وَلَا فُسُوقَ وَلَا جِدَالَ", shubah: "وَلَا فُسُوقٌ وَلَا جِدَالَ", note: "رفع القاف" },
-            "002-207": { hafs: "رَءُوفٌ", shubah: "رَءُفٌ", note: "حذف الواو" },
-            "002-208": { hafs: "خُطُوَٰتِ", shubah: "خُطۡوَٰتِ", note: "إسكان الطاء" },
-            "002-213": { hafs: "لِيَحۡكُمَ", shubah: "لِيُحۡكَمَ", note: "ضم الياء وفتح الكاف مبنياً للمجهول" },
-            "002-214": { hafs: "يَقُولَ ٱلرَّسُولُ", shubah: "يَقُولُ ٱلرَّسُولُ", note: "رفع اللام" },
-            "002-219": { hafs: "ٱلۡعَفۡوَ", shubah: "ٱلۡعَفۡوُ", note: "رفع الواو" },
-            "002-222": { hafs: "يَطۡهُرۡنَ", shubah: "يَطَّهَّرۡنَ", note: "شدد الطاء والهاء وفتحهما" },
-            "002-231": { hafs: "هُزُوًا", shubah: "هُزُؤًا", note: "بالهمز بدلاً من الواو" },
-            "002-233": { hafs: "لَا تُضَآرَّ", shubah: "لَا تُضَآرُ", note: "رفع الراء المخففة" },
-            "002-246": { hafs: "عَسَيۡتُمۡ", shubah: "عَسِيتُمۡ", note: "كسر السين" },
-            "002-259": { hafs: "نُنشِزُهَا", shubah: "نُنشِرُهَا", note: "بالراء المهملة" },
-            "002-260": { hafs: "جُزۡءًا", shubah: "جُزُءًا", note: "ضم الزاي" },
-            "002-271": { hafs: "فَنِعِمَّا ... وَيُكَفِّرُ", shubah: "فَنِعۡمَّا ... وَنُكَفِّرُ", note: "إسكان العين واختلاس كسرتها (وجهان) وبالنون في ونكفر" },
-            "002-284": { hafs: "فَيَغۡفِرُ ... وَيُعَذِّبُ", shubah: "فَيَغۡفِرۡ ... وَيُعَذِّبۡ", note: "جزم الراء والباء" },
-            "003-013": { hafs: "تَرَوۡنَهُم", shubah: "يَرَوۡنَهُم", note: "بالياء على الغيبة" },
-            "003-015": { hafs: "وَرِضۡوَٰنٌ", shubah: "وَرُضۡوَٰنٌ", note: "ضم الراء" },
-            "003-020": { hafs: "وَجۡهِيَ لِلَّهِ", shubah: "وَجۡهِيۡ لِلَّهِ", note: "أسكن الياء" },
-            "003-027": { hafs: "ٱلۡمَيِّتِ، ٱلۡمَيِّتَ", shubah: "ٱلۡمَيۡتِ، ٱلۡمَيۡتَ", note: "خفف الياء وأسكنها" },
-            "003-030": { hafs: "رَءُوفٌ", shubah: "رَءُفٌ", note: "حذف الواو" },
-            "003-037": { hafs: "زَكَرِيَّا", shubah: "زَكَرِيَّآءَ، زَكَرِيَّآءُ", note: "زاد همزة منصوبة بعد الألف في الأولى ومضمومة في الثانية" },
-            "003-038": { hafs: "زَكَرِيَّا", shubah: "زَكَرِيَّآءُ", note: "زاد همزة مضمومة بعد الألف" },
-            "003-049": { hafs: "فِي بُيُوتِكُمۡ", shubah: "فِي بِيُوتِكُمۡ", note: "كسر الباء" },
-            "003-075": { hafs: "يُؤَدِّهِۦٓ إِلَيۡكَ", shubah: "يُؤَدِّهۡ إِلَيۡكَ", note: "أسكن الهاء فيهما" },
-            "003-079": { hafs: "تُعَلِّمُونَ", shubah: "تَعۡلَمُونَ", note: "فتح التاء وإسكان العين وتخفيف اللام" },
-            "003-081": { hafs: "أَخَذتُمۡ", shubah: "أَخَتُّمۡ عَلَىٰ", note: "أدغم الذال في التاء" },
-            "003-115": { hafs: "يَفۡعَلُواْ، يُكۡفَرُوهُ", shubah: "تَفۡعَلُواْ، تُكۡفَرُوهُ", note: "بتاء الخطاب بدل الياء فيهما" },
-            "003-146": { hafs: "قَٰتَلَ", shubah: "قُتِلَ", note: "ضم القاف وكسر التاء" },
-            "003-154": { hafs: "فِي بُيُوتِكُمۡ", shubah: "فِي بِيُوتِكُمۡ", note: "كسر الباء" },
-            "003-157": { hafs: "يَجۡمَعُونَ", shubah: "تَجۡمَعُونَ", note: "بتاء الخطاب" },
-            "003-161": { hafs: "يَغُلَّ", shubah: "يُغَلَّ", note: "ضم الياء وفتح الغين" },
-            "003-162": { hafs: "رِضۡوَٰنَ", shubah: "رُضۡوَٰنَ", note: "ضم الراء" },
-            "003-174": { hafs: "رِضۡوَٰنَ", shubah: "رُضۡوَٰنَ", note: "ضم الراء" },
-            "003-180": { hafs: "يَحۡسَبَنَّ", shubah: "تَحۡسَبَنَّ", note: "بالتاء على الخطاب" },
-            "004-010": { hafs: "وَسَيَصۡلَوۡنَ", shubah: "وَسَيُصۡلَوۡنَ", note: "ضم الياء" },
-            "004-011": { hafs: "يُوصَىٰ بِهَا", shubah: "يُوصِي بِهَا", note: "فتح الصاد" },
-            "004-015": { hafs: "ٱلۡبُيُوتِ", shubah: "ٱلۡبِيُوتِ", note: "كسر الباء" },
-            "004-019": { hafs: "مُّبَيِّنَةٍ", shubah: "مُّبَيَّنَةٍ", note: "فتح الياء" },
-            "004-024": { hafs: "وَأُحِلَّ", shubah: "وَأَحَلَّ", note: "فتح الهمزة والحاء" },
-            "004-025": { hafs: "أُحۡصِنَّ", shubah: "أَحۡصَنَّ", note: "فتح الهمزة والصاد" },
-            "004-094": { hafs: "فَتَبَيَّنُواْ", shubah: "فَتَثَبَّتُواْ", note: "من التثبت" },
-            "004-141": { hafs: "نَسۡتَحۡوِذۡ", shubah: "نَسۡتَحۡوِذۡ", note: "وجه الإظهار" },
-            "004-152": { hafs: "سَوۡفَ يُؤۡتِيهِمۡ", shubah: "سَوۡفَ نُؤۡتِيهِمۡ", note: "بالنون بدل الياء" },
-            "005-002": { hafs: "وَرِضۡوَٰنًا ... شَنَـَٔانُ", shubah: "وَرُضۡوَٰنًا ... شَنۡـَٔانُ", note: "ضم الراء وإسكان النون الأولى" },
-            "005-006": { hafs: "وَأَرۡجُلَكُمۡ", shubah: "وَأَرۡجُلِكُمۡ", note: "جر اللام بالكسرة" },
-            "005-016": { hafs: "رِضۡوَٰنَهُۥ", shubah: "رِضۡوَٰنَهُۥ", note: "لم يضم الراء فيها، أي قرأها شعبة كحفص" },
-            "005-028": { hafs: "يَدِيَ إِلَيۡكَ", shubah: "يَدِيۡٓ إِلَيۡكَ", note: "أسكن الياء فيصير المد منفصلاً" },
-            "005-045": { hafs: "وَٱلۡعَيۡنَ ... وَٱلۡجُرُوحَ", shubah: "وَٱلۡعَيۡنُ ... وَٱلۡجُرُوحُ", note: "بالرفع" },
-            "005-053": { hafs: "وَيَقُولُ", shubah: "يَقُولُ", note: "بحذف الواو" },
-            "005-054": { hafs: "يَرۡتَدَّ", shubah: "يَرۡتَدِدۡ", note: "بفك الإدغام" },
-            "005-057": { hafs: "هُزُوًا", shubah: "هُزُؤًا", note: "بالهمز بدل الواو" },
-            "005-058": { hafs: "هُزُوًا", shubah: "هُزُؤًا", note: "بالهمز بدل الواو" },
-            "005-060": { hafs: "وَعَبَدَ ٱلطَّٰغُوتَ", shubah: "وَعُبُدَ ٱلطَّٰغُوتِ", note: "ضم العين والباء" },
-            "005-067": { hafs: "رِسَالَتَهُۥ", shubah: "رِسَٰلَٰتِهِۦ", note: "زاد ألفاً بعد اللام وكسر التاء (على صيغة الجمع)" },
-            "005-089": { hafs: "عَقَّدتُّمُ", shubah: "عَقَدتُّمُ", note: "خفف القاف" },
-            "005-107": { hafs: "ٱسۡتَحَقَّ ... ٱلۡأَوۡلَيَٰنِ", shubah: "ٱسۡتُحِقَّ ... ٱلۡأَوَّلِينَ", note: "ضم التاء وكسر الحاء، وجمع الأولين" },
-            "005-109": { hafs: "ٱلۡغُيُوبِ", shubah: "ٱلۡغِيُوبِ", note: "كسر الغين" },
-            "005-110": { hafs: "سِحۡرٌ", shubah: "سَٰحِرٌ", note: "بألف وكسر الحاء" },
-            "005-116": { hafs: "وَأُمِّيَ إِلَٰهَيۡنِ ... ٱلۡغُيُوبِ", shubah: "وَأُمِّيۡٓ إِلَٰهَيۡنِ ... ٱلۡغِيُوبِ", note: "أسكن الياء وكسر الغين" },
-            "006-023": { hafs: "فِتۡنَتُهُمۡ", shubah: "فِتۡنَتَهُمۡ", note: "نصب التاء الثانية بالفتح" },
-            "006-027": { hafs: "وَلَا نُكَذِّبَ وَنَكُونَ", shubah: "وَلَا نُكَذِّبُ وَنَكُونُ", note: "رفع الباء والنون بالضمة" },
-            "006-032": { hafs: "أَفَلَا تَعۡقِلُونَ", shubah: "أَفَلَا يَعۡقِلُونَ", note: "بياء الغيبة" },
-            "006-055": { hafs: "وَلِتَسۡتَبِينَ", shubah: "وَلِيَسۡتَبِينَ", note: "بياء التذكير بدل التاء" },
-            "006-057": { hafs: "يَقُصُّ ٱلۡحَقَّ", shubah: "يَقۡضِ ٱلۡحَقَّ", note: "بالقاف والضاد" },
-            "006-063": { hafs: "وَخُفۡيَةً", shubah: "وَخِفۡيَةً", note: "كسر الخاء" },
-            "006-076": { hafs: "رَءَا كَوۡكَبًا", shubah: "رَءٰا كَوۡكَبًا", note: "أمال الراء والألف وصلاً ووقفاً" },
-            "006-077": { hafs: "رَءَا ٱلۡقَمَرَ", shubah: "رَءٰا ٱلۡقَمَرَ", note: "أمال الراء والألف وقفاً والراء فقط وصلاً" },
-            "006-078": { hafs: "رَءَا ٱلشَّمۡسَ", shubah: "رَءٰا ٱلشَّمۡسَ", note: "أمال الراء والألف وقفاً والراء فقط وصلاً" },
-            "006-079": { hafs: "وَجۡهِيَ لِلَّذِي", shubah: "وَجۡهِيۡ لِلَّذِي", note: "أسكن الياء" },
-            "006-085": { hafs: "وَزَكَرِيَّا", shubah: "وَزَكَرِيَّآءَ", note: "زاد همزة مفتوحة بعد الألف" },
-            "006-091": { hafs: "تَجۡعَلُونَهُۥ ... تُبۡدُونَهَا ... وَتُخۡفُونَ", shubah: "يَجۡعَلُونَهُۥ ... يُبۡدُونَهَا ... وَيُخۡفُونَ", note: "بالياء في الثلاثة" },
-            "006-094": { hafs: "تَقَطَّعَ بَيۡنَكُمۡ", shubah: "تَقَطَّعَ بَيۡنُكُمۡ", note: "رفع النون" },
-            "006-095": { hafs: "ٱلۡمَيِّتِ", shubah: "ٱلۡمَيۡتِ", note: "خفف الياء وأسكنها" },
-            "006-096": { hafs: "وَجَعَلَ ٱلَّيۡلَ", shubah: "وَجَٰعِلُ ٱلَّيۡلِ", note: "اسم فاعل مضاف" },
-            "006-109": { hafs: "وَمَا يُشۡعِرُكُمۡ أَنَّهَآ", shubah: "وَمَا يُشۡعِرُكُمۡ إِنَّهَآ", note: "وجه كحفص، ووجه بكسر الهمزة" },
-            "006-114": { hafs: "مُنَزَّلٌ", shubah: "مُنزَلٌ", note: "أسكن النون وخفف الزاي" },
-            "006-119": { hafs: "حَرَّمَ", shubah: "حُرِّمَ", note: "ضم الحاء وكسر الراء" },
-            "006-125": { hafs: "حَرَجًا ... يَصَّعَّدُ", shubah: "حَرِجًا ... يَصَّٰعَدُ", note: "كسر الراء، وزاد ألفاً بعد الصاد وخفف العين" },
-            "006-135": { hafs: "مَكَانَتِكُمۡ", shubah: "مَكَانَٰتِكُمۡ", note: "زاد ألفاً بعد النون (على صيغة الجمع)" },
-            "006-137": { hafs: "زَيَّنَ ... قَتۡلَ أَوۡلَٰدِهِمۡ شُرَكَآؤُهُمۡ", shubah: "زُيِّنَ ... قَتۡلُ أَوۡلَٰدِهِمۡ شُرَكَآئِهِمۡ", note: "بناء الفعل للمجهول" },
-            "006-139": { hafs: "يَكُن مَّيۡتَةً", shubah: "تَكُن مَّيۡتَةً", note: "بتاء التأنيث بدل الياء" },
-            "006-142": { hafs: "خُطُوَٰتِ", shubah: "خُطۡوَٰتِ", note: "أسكن الطاء" },
-            "006-152": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "007-003": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "007-038": { hafs: "لَّا تَعۡلَمُونَ", shubah: "لَّا يَعۡلَمُونَ", note: "بياء الغيبة بدل التاء" },
-            "007-057": { hafs: "مَّيِّتٍ ... تَذَكَّرُونَ", shubah: "مَّيۡتٍ ... تَذَّكَّرُونَ", note: "خفف الياء وأسكنها، وشدد الذال" },
-            "007-074": { hafs: "بُيُوتًا", shubah: "بِيُوتًا", note: "كسر الباء" },
-            "007-081": { hafs: "إِنَّكُمۡ", shubah: "أَئِنَّكُمۡ", note: "زاد همزة الاستفهام" },
-            "007-105": { hafs: "مَعِيَ", shubah: "مَعِيۡ", note: "أسكن الياء" },
-            "007-113": { hafs: "إِنَّ لَنَا", shubah: "أَئِنَّ لَنَا", note: "زاد همزة الاستفهام" },
-            "007-117": { hafs: "تَلۡقَفُ", shubah: "تَلَقَّفُ", note: "فتح اللام وشدد القاف" },
-            "007-123": { hafs: "ءَامَنتُمۡ", shubah: "ءَاٰمَنتُمۡ", note: "زاد همزة الاستفهام" },
-            "007-137": { hafs: "يَعۡرِشُونَ", shubah: "يَعۡرُشُونَ", note: "ضم الراء" },
-            "007-164": { hafs: "مَعۡذِرَةً", shubah: "مَعۡذِرَةٌ", note: "رفع التاء بالضمة" },
-            "007-165": { hafs: "بَـِٔيسٍ", shubah: "بَيۡـَٔسٍ / بَـِٔيسٍ", note: "وجه مثل حفص، وقدم الياء الساكنة وفتح الهمزة" },
-            "008-017": { hafs: "رَمَىٰ", shubah: "رَمٰى", note: "أمال الألف وصلاً ووقفاً" },
-            "008-018": { hafs: "مُوهِنُ كَيۡدِ", shubah: "مُوهِنٌ كَيۡدَ", note: "نوّن النون ونصب الدال بالفتح" },
-            "008-042": { hafs: "مَّنۡ حَيَّ", shubah: "مَّنۡ حَيِيَ", note: "فك الإدغام وكسر الياء الأولى" },
-            "008-059": { hafs: "وَلَا يَحۡسَبَنَّ", shubah: "وَلَا تَحۡسَبَنَّ", note: "بتاء الخطاب" },
-            "008-068": { hafs: "أَخَذتُمۡ", shubah: "أَخَتُّمۡ", note: "أدغم الذال في التاء" },
-            "009-021": { hafs: "وَرِضۡوَٰنٍ", shubah: "وَرُضۡوَٰنٍ", note: "ضم الراء" },
-            "009-037": { hafs: "يُضَلُّ", shubah: "يَضِلُّ", note: "فتح الياء وكسر الضاد" },
-            "009-072": { hafs: "وَرِضۡوَٰنٌ", shubah: "وَرُضۡوَٰنٌ", note: "ضم الراء" },
-            "009-078": { hafs: "ٱلۡغُيُوبِ", shubah: "ٱلۡغِيُوبِ", note: "كسر الغين" },
-            "009-083": { hafs: "مَعِيَ أَبَدًا ... مَعِيَ عَدُوًّا", shubah: "مَعِيۡٓ أَبَدًا ... مَعِيۡ عَدُوًّا", note: "أسكن الياء فيهما" },
-            "009-109": { hafs: "وَرِضۡوَٰنٍ ... جُرُفٍ هَارٍ", shubah: "وَرُضۡوَٰنٍ ... جُرۡفٍ هٰارٍ", note: "ضم الراء، وأسكن راء جرف، وأمال ألف هار" },
-            "009-110": { hafs: "تَقَطَّعَ", shubah: "تُقَطَّعَ", note: "ضم التاء" },
-            "009-117": { hafs: "يَزِيغُ ... رَءُوفٌ", shubah: "تَزِيغُ ... رَءُفٌ", note: "بتاء التأنيث وحذف الواو" },
-            "009-128": { hafs: "رَءُوفٌ", shubah: "رَءُفٌ", note: "حذف الواو" },
-            "010-001": { hafs: "الٓر", shubah: "الٓرٰ", note: "أمال الراء" },
-            "010-003": { hafs: "أَفَلَا تَذَكَّرُونَ", shubah: "أَفَلَا تَذَّكَّرُونَ", note: "شدد الذال" },
-            "010-016": { hafs: "وَلَآ أَدۡرَىٰكُم", shubah: "وَلَآ أَدۡرٰىكُم", note: "أمال الراء" },
-            "010-023": { hafs: "مَّتَٰعَ", shubah: "مَّتَٰعُ ٱلۡحَيَوٰةِ", note: "رفع العين بالضم" },
-            "010-031": { hafs: "ٱلۡمَيِّتِ، ٱلۡمَيِّتَ", shubah: "ٱلۡمَيۡتِ، ٱلۡمَيۡتَ", note: "خفف الياء وأسكنها فيهما" },
-            "010-035": { hafs: "لَّا يَهِدِّيٓ", shubah: "لَّا يَهِدِّيٓ", note: "كسر الياء" },
-            "010-045": { hafs: "وَيَوۡمَ يَحۡشُرُهُمۡ", shubah: "وَيَوۡمَ نَحۡشُرُهُمۡ", note: "بالنون بدل الياء" },
-            "010-072": { hafs: "إِنۡ أَجۡرِيَ", shubah: "أَجۡرِيۡٓ إِلَّا", note: "أسكن الياء فيصير المد منفصلاً" },
-            "010-087": { hafs: "بُيُوتًا، بُيُوتَكُمۡ", shubah: "بِيُوتًا، بِيُوتَكُمۡ", note: "كسر الباء فيهما" },
-            "010-100": { hafs: "وَيَجۡعَلُ", shubah: "وَنَجۡعَلُ", note: "بالنون بدل الياء" },
-            "011-001": { hafs: "الٓر", shubah: "الٓرٰ", note: "أمال الراء" },
-            "011-024": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "011-028": { hafs: "فَعُمِّيَتۡ", shubah: "فَعَمِيَتۡ", note: "فتح العين وخفف الميم" },
-            "011-029": { hafs: "أَجۡرِيَ إِلَّا", shubah: "أَجۡرِيۡٓ إِلَّا", note: "أسكن الياء فيصير المد منفصلاً" },
-            "011-030": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "011-041": { hafs: "مَجۡر۪ىٰهَا", shubah: "مُجۡرَىٰهَا", note: "ضم الميم وفتح الراء بلا إمالة" },
-            "011-042": { hafs: "يَٰبُنَيَّ", shubah: "يَٰبُنَيَّ", note: "وافق حفصاً على الفتح في هذا الموضع" },
-            "011-051": { hafs: "أَجۡرِيَ إِلَّا", shubah: "أَجۡرِيۡٓ إِلَّا", note: "أسكن الياء فيصير المد منفصلاً" },
-            "011-068": { hafs: "ثَمُودَاْ", shubah: "ثَمُودًا", note: "نوّنها بالنصب ووقف عليها بالألف مد عوض" },
-            "011-070": { hafs: "رَءَآ أَيۡدِيَهُمۡ", shubah: "رَءٰآ أَيۡدِيَهُمۡ", note: "أمال الراء والألف وصلاً ووقفاً" },
-            "011-092": { hafs: "وَٱتَّخَذتُمُوهُ", shubah: "وَٱتَّخَتُّمُوهُ", note: "أدغم الذال في التاء" },
-            "011-093": { hafs: "مَكَانَتِكُمۡ", shubah: "مَكَانَٰتِكُمۡ", note: "زاد ألفاً بعد النون (على صيغة الجمع)" },
-            "011-111": { hafs: "وَإِنَّ كُلًّا", shubah: "وَإِنۡ كُلًّا", note: "خفف النون وأسكنها" },
-            "011-121": { hafs: "مَكَانَتِكُمۡ", shubah: "مَكَانَٰتِكُمۡ", note: "زاد ألفاً بعد النون (على صيغة الجمع)" },
-            "012-005": { hafs: "يَٰبُنَيَّ", shubah: "يَٰبُنَيِّ", note: "كسر الياء" },
-            "012-109": { hafs: "نُّوحِيٓ إِلَيۡهِم", shubah: "يُوحَىٰٓ إِلَيۡهِم", note: "بالياء وفتح الحاء" },
-            "015-045": { hafs: "وَعُيُونٍ", shubah: "وَعِيُونٍ", note: "كسر العين" },
-            "018-001": { hafs: "عِوَجَاۜ ۝ قَيِّمًا", shubah: "عِوَجًا قَيِّمًا", note: "ترك السكت" },
-            "019-023": { hafs: "مِتُّ", shubah: "مُتُّ", note: "ضم الميم" },
-            "020-001": { hafs: "طَهَ", shubah: "طٰهٰ", note: "إمالة الطاء والهاء" },
-            "022-023": { hafs: "وَلُؤۡلُؤًا", shubah: "وَلُولُوًا", note: "إبدال الهمز واواً" },
-            "026-187": { hafs: "كِسَفًا", shubah: "كِسۡفًا", note: "إسكان السين" },
-            "027-001": { hafs: "طسٓ", shubah: "طٰسٓ", note: "أمال الطاء" },
-            "027-010": { hafs: "رَءَاهَا", shubah: "رَءٰاهَا", note: "أمال الراء والألف وصلاً ووقفاً" },
-            "027-025": { hafs: "مَا تُخۡفُونَ ... وَمَا تُعۡلِنُونَ", shubah: "مَا يُخۡفُونَ ... وَمَا يُعۡلِنُونَ", note: "بياء الغيبة فيهما" },
-            "027-036": { hafs: "فَمَآ ءَاتَىٰنِۦَ ٱللَّهُ", shubah: "فَمَآ ءَاتَىٰنِ ٱللَّهُ", note: "حذف الياء وصلاً ووقفاً" },
-            "027-040": { hafs: "فَلَمَّا رَءَاهُ", shubah: "فَلَمَّا رَءٰاهُ", note: "أمال الراء والهمزة وصلاً ووقفاً" },
-            "027-052": { hafs: "بُيُوتُهُمۡ", shubah: "بِيُوتُهُمۡ", note: "كسر الباء" },
-            "027-062": { hafs: "مَّا تَذَكَّرُونَ", shubah: "مَّا تَذَّكَّرُونَ", note: "شدد الذال" },
-            "027-082": { hafs: "تُكَلِّمُهُمۡ", shubah: "تَكۡلِمُهُمۡ", note: "فتح التاء وإسكان الكاف وتخفيف اللام" },
-            "027-093": { hafs: "تَعۡمَلُونَ", shubah: "يَعۡمَلُونَ", note: "بياء الغيبة" },
-            "028-001": { hafs: "طسٓمٓ", shubah: "طٰسٓمٓ", note: "أمال الطاء" },
-            "028-031": { hafs: "فَلَمَّا رَءَاهَا", shubah: "فَلَمَّا رَءٰاهَا", note: "أمال الراء والهمزة وصلاً ووقفاً" },
-            "028-032": { hafs: "ٱلرَّهۡبِ", shubah: "ٱلرُّهۡبِ", note: "ضم الراء" },
-            "028-034": { hafs: "مَعِيَ رِدۡءًا", shubah: "مَعِيۡ رِدۡءًا", note: "أسكن الياء" },
-            "029-008": { hafs: "حُسۡنًا", shubah: "حَسَنًا", note: "فتح الحاء والسين" },
-            "029-012": { hafs: "وَلۡنَحۡمِلۡ", shubah: "وَلۡنَحۡمِلۡ", note: "إظهار اللام" },
-            "029-025": { hafs: "ٱتَّخَذتُم ... مَّوَدَّةَ بَيۡنِكُمۡ", shubah: "ٱتَّخَتُّم ... مَّوَدَّةٌ بَيۡنَكُمۡ", note: "أدغم الذال في التاء ونوّن التاء ونصب نون بينكم" },
-            "029-028": { hafs: "إِنَّكُمۡ", shubah: "أَئِنَّكُمۡ", note: "زاد همزة الاستفهام" },
-            "029-033": { hafs: "مُنَجُّوكَ", shubah: "مُنجُوكَ", note: "أسكن النون وخفف الجيم" },
-            "029-041": { hafs: "ٱلۡبُيُوتِ", shubah: "ٱلۡبِيُوتِ", note: "كسر الباء" },
-            "029-051": { hafs: "يُتۡلَىٰ", shubah: "تُتۡلَىٰ", note: "بالتاء" },
-            "029-053": { hafs: "وَيَسۡتَعۡجِلُونَكَ", shubah: "وَيَسۡتَعۡجِلُونَكَ", note: "قراءة الآية" },
-            "029-055": { hafs: "يَغۡشَىٰهُمُ", shubah: "نَغۡشَىٰهُمُ", note: "بالنون" },
-            "030-019": { hafs: "ٱلۡمَيِّتِ، ٱلۡمَيِّتَ", shubah: "ٱلۡمَيۡتِ، ٱلۡمَيۡتَ", note: "خفف الياء وأسكنها" },
-            "030-050": { hafs: "ءَاثَٰرِ", shubah: "أَثَرِ", note: "حذف الألف بعد الهمزة وبعد الثاء (على الإفراد)" },
-            "030-054": { hafs: "ضَعۡفٍ، ضَعۡفًا", shubah: "ضَعۡفٍ، ضَعۡفًا", note: "فتح الضاد وجهاً واحداً" },
-            "031-006": { hafs: "وَيَتَّخِذَهَا هُزُوًا", shubah: "وَيَتَّخِذُهَا هُزُؤًا", note: "رفع الذال بالضمة وبالهمز بدل الواو" },
-            "031-013": { hafs: "يَٰبُنَيَّ", shubah: "يَٰبُنَيِّ", note: "كسر الياء" },
-            "031-016": { hafs: "يَٰبُنَيَّ", shubah: "يَٰبُنَيِّ", note: "كسر الياء" },
-            "031-017": { hafs: "يَٰبُنَيَّ", shubah: "يَٰبُنَيِّ", note: "كسر الياء" },
-            "031-020": { hafs: "نِعَمَهُۥ", shubah: "نِعۡمَةً", note: "أسكن العين وأبدل الهاء تاءً منصوبة" },
-            "033-010": { hafs: "ٱلظُّنُونَا۠", shubah: "ٱلظُّنُونَا هنالك", note: "أثبت الألف وصلاً ووقفاً" },
-            "033-013": { hafs: "لَا مُقَامَ ... بُيُوتَنَا", shubah: "لَا مَقَامَ ... بِيُوتَنَا", note: "فتح الميم وكسر الباء" },
-            "033-022": { hafs: "رَءَا ٱلۡمُؤۡمِنُونَ", shubah: "رَءٰا ٱلۡمُؤۡمِنُونَ", note: "أمال الراء وصلاً والراء والهمزة وقفاً" },
-            "033-030": { hafs: "مُّبَيِّنَةٍ", shubah: "مُّبَيَّنَةٍ", note: "فتح الياء" },
-            "033-033": { hafs: "بُيُوتِكُنَّ", shubah: "بِيُوتِكُنَّ", note: "كسر الباء" },
-            "033-034": { hafs: "بُيُوتِكُنَّ", shubah: "بِيُوتِكُنَّ", note: "كسر الباء" },
-            "033-068": { hafs: "كَبِيرًا", shubah: "كَثِيرًا", note: "بالثاء المثلثة" },
-            "034-005": { hafs: "أَلِيمٌ", shubah: "أَلِيمٍ", note: "جر الميم بالكسرة" },
-            "034-009": { hafs: "كِسَفًا", shubah: "كِسۡفًا", note: "أسكن السين" },
-            "034-015": { hafs: "مَسۡكَنِهِمۡ", shubah: "مَسَٰكِنِهِمۡ", note: "زاد ألفاً بعد السين وكسر الكاف (على صيغة الجمع)" },
-            "034-017": { hafs: "نُجَٰزِيٓ إِلَّا ٱلۡكَفُورَ", shubah: "يُجَٰزَىٰٓ إِلَّا ٱلۡكَفُورُ", note: "بالياء وفتح الزاي وألفاً، ورفع الراء" },
-            "034-040": { hafs: "يَحۡشُرُهُمۡ ... يَقُولُ", shubah: "نَحۡشُرُهُمۡ ... نَقُولُ", note: "بالنون بدل الياء فيهما" },
-            "034-047": { hafs: "أَجۡرِيَ إِلَّا", shubah: "أَجۡرِيۡٓ إِلَّا", note: "أسكن الياء ووسط المنفصل" },
-            "034-048": { hafs: "ٱلۡغُيُوبِ", shubah: "ٱلۡغِيُوبِ", note: "كسر الغين" },
-            "035-008": { hafs: "فَرَءَاهُ", shubah: "فَرَءٰاهُ", note: "أمال الراء والألف وصلاً ووقفاً" },
-            "035-009": { hafs: "مَّيِّتٍ", shubah: "مَّيۡتٍ", note: "خفف الياء وأسكنها" },
-            "035-033": { hafs: "وَلُؤۡلُؤًا", shubah: "وَلُولُؤًا", note: "أبدل الهمزة الأولى واواً" },
-            "035-040": { hafs: "بَيِّنَتٍ", shubah: "بَيِّنَٰتٍ", note: "زاد ألفاً بعد النون (على الجمع)" },
-            "036-001": { hafs: "يسٓ ۝ وَٱلۡقُرۡءَانِ", shubah: "يَاسِيوَّ ٱلۡقُرۡءَانِ", note: "أمال الياء وأدغم النون في الواو وصلاً" },
-            "036-008": { hafs: "سَدًّا", shubah: "سُدًّا", note: "ضم السين" },
-            "036-014": { hafs: "فَعَزَّزۡنَا", shubah: "فَعَزَزۡنَا", note: "خفف الزاي الأولى" },
-            "036-034": { hafs: "ٱلۡعُيُونِ", shubah: "ٱلۡعِيُونِ", note: "كسر العين" },
-            "036-035": { hafs: "وَمَا عَمِلَتۡهُ", shubah: "وَمَا عَمِلَتۡ", note: "حذف الهاء" },
-            "036-052": { hafs: "مَّرۡقَدِنَاۜ هَٰذَا", shubah: "مَّرۡقَدِنَا هَٰذَا", note: "لم يسكت بينهما" },
-            "036-067": { hafs: "مَكَانَتِهِمۡ", shubah: "مَكَانَٰتِهِمۡ", note: "زاد ألفاً بعد النون (على الجمع)" },
-            "037-006": { hafs: "ٱلۡكَوَاكِبِ", shubah: "ٱلۡكَوَاكِبَ", note: "نصب الباء بالفتحة" },
-            "037-016": { hafs: "مِتۡنَا", shubah: "مُتۡنَا", note: "ضم الميم" },
-            "037-053": { hafs: "مِتۡنَا", shubah: "مُتۡنَا", note: "ضم الميم" },
-            "037-055": { hafs: "فَرَءَاهُ", shubah: "فَرَءٰاهُ", note: "أمال الراء والألف وصلاً ووقفاً" },
-            "037-102": { hafs: "يَٰبُنَيَّ", shubah: "يَٰبُنَيِّ", note: "كسر الياء" },
-            "037-126": { hafs: "ٱللَّهَ رَبَّكُمۡ وَرَبَّ", shubah: "ٱللَّهُ رَبُّكُمۡ وَرَبُّ", note: "رفعها جميعاً بالضمة" },
-            "037-155": { hafs: "أَفَلَا تَذَكَّرُونَ", shubah: "أَفَلَا تَذَّكَّرُونَ", note: "شدد الذال" },
-            "038-023": { hafs: "وَلِيَ نَعۡجَةٌ", shubah: "وَلِيۡ نَعۡجَةٌ", note: "أسكن الياء" },
-            "038-058": { hafs: "وَغَسَّاقٌ", shubah: "وَغَسَاقٌ", note: "خفف السين" },
-            "038-069": { hafs: "لِيَ مِنۡ", shubah: "لِيۡ مِنۡ", note: "أسكن الياء" },
-            "039-039": { hafs: "مَكَانَتِكُمۡ", shubah: "مَكَانَٰتِكُمۡ", note: "زاد ألفاً بعد النون (على الجمع)" },
-            "040-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "040-005": { hafs: "فَأَخَذتُهُمۡ", shubah: "فَأَخَتُّهُمۡ", note: "أدغم الذال في التاء" },
-            "040-026": { hafs: "يُظۡهِرَ ... ٱلۡفَسَادَ", shubah: "يَظۡهَرَ ... ٱلۡفَسَادُ", note: "فتح الياء والهاء ورفع الدال بالضمة" },
-            "040-037": { hafs: "فَأَطَّلِعَ", shubah: "فَأَطَّلِعُ", note: "رفع العين بالضمة" },
-            "040-040": { hafs: "يَدۡخُلُونَ", shubah: "يُدۡخَلُونَ", note: "ضم الياء وفتح الخاء" },
-            "041-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "041-029": { hafs: "أَرِنَا", shubah: "أَرۡنَا", note: "أسكن الراء وفخّمها" },
-            "041-044": { hafs: "ءَا۬عۡجَمِيٌّ", shubah: "ءَأَعۡجَمِيٌّ", note: "حقق الهمزة الثانية" },
-            "041-047": { hafs: "ثَمَرَٰتٍ", shubah: "ثَمَرَتٍ", note: "حذف الألف (على الإفراد) وقف عليها بالتاء" },
-            "042-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "042-021": { hafs: "لَقُضِيَ", shubah: "لَقُضِيَ", note: "قراءة الآية" },
-            "042-030": { hafs: "فَبِمَا", shubah: "بِمَا", note: "حذف الفاء" },
-            "043-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "043-018": { hafs: "يُنَشَّؤُاْ", shubah: "يَنشَؤُاْ", note: "فتح الياء وأسكن النون وخفف الشين" },
-            "043-024": { hafs: "قَٰلَ", shubah: "قُل", note: "ضم القاف وحذف الألف وأسكن اللام (على الأمر)" },
-            "043-033": { hafs: "لِبُيُوتِهِمۡ", shubah: "لِبِيُوتِهِمۡ", note: "كسر الباء" },
-            "043-034": { hafs: "وَلِبُيُوتِهِمۡ", shubah: "وَلِبِيُوتِهِمۡ", note: "كسر الباء" },
-            "043-038": { hafs: "جَآءَنَا", shubah: "جَآءَانَا", note: "زاد ألفاً بعد الهمزة" },
-            "043-053": { hafs: "أَسۡوِرَةٌ", shubah: "أَسَٰوِرَةٌ", note: "فتح السين وزاد بعدها ألفاً" },
-            "043-068": { hafs: "يَٰعِبَادِ لَا", shubah: "يَٰعِبَادِيَ لَا / يَٰعِبَادِيۡ", note: "أثبت الياء مفتوحة وصلاً، ساكنة وقفاً" },
-            "043-071": { hafs: "تَشۡتَهِيهِ", shubah: "تَشۡتَهِي", note: "حذف الهاء الثانية" },
-            "044-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "044-025": { hafs: "وَعُيُونٍ", shubah: "وَعِيُونٍ", note: "كسر العين" },
-            "044-045": { hafs: "يَغۡلِي", shubah: "تَغۡلِي", note: "بتاء التأنيث" },
-            "044-052": { hafs: "وَعُيُونٍ", shubah: "وَعِيُونٍ", note: "كسر العين" },
-            "045-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "045-007": { hafs: "يُؤۡمِنُونَ", shubah: "تُؤۡمِنُونَ", note: "بتاء الخطاب (الآية 6)" },
-            "045-009": { hafs: "هُزُوًا", shubah: "هُزُؤًا", note: "بالهمز بدلاً من الواو" },
-            "045-021": { hafs: "سَوَآءً", shubah: "سَوَآءٌ", note: "رفع الهمزة بالضمة" },
-            "045-023": { hafs: "أَفَلَا تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "045-035": { hafs: "ٱتَّخَذتُمۡ ... هُزُوًا", shubah: "ٱتَّخَتُّمۡ ... هُزُؤًا", note: "أدغم الذال في التاء، وبالهمز بدل الواو" },
-            "046-001": { hafs: "حمٓ", shubah: "حٰمٓ", note: "أمال الحاء" },
-            "046-016": { hafs: "نَتَقَبَّلُ أَحۡسَنَ ... وَنَتَجَاوَزُ", shubah: "يُتَقَبَّلُ أَحۡسَنُ ... وَيُتَجَاوَزُ", note: "أبدل النون ياء مضمومة ورفع أحسن" },
-            "046-017": { hafs: "أُفٍّ", shubah: "أُفِّ", note: "حذف التنوين" },
-            "047-004": { hafs: "قُتِلُواْ", shubah: "قَٰتَلُواْ", note: "فتح القاف وزاد ألفاً بعدها وفتح التاء" },
-            "047-028": { hafs: "رِضۡوَٰنَهُۥ", shubah: "رُضۡوَٰنَهُۥ", note: "ضم الراء" },
-            "047-031": { hafs: "وَلَنَبۡلُوَنَّكُمۡ ... نَعۡلَمَ ... وَنَبۡلُوَاْ", shubah: "وَلَيَبۡلُوَنَّكُمۡ ... يَعۡلَمَ ... وَيَبۡلُوَاْ", note: "بياء الغيبة في الثلاثة" },
-            "048-010": { hafs: "عَلَيۡهُ ٱللَّهَ", shubah: "عَلَيۡهِ ٱللَّهَ", note: "كسر الهاء" },
-            "048-029": { hafs: "وَرِضۡوَٰنًا", shubah: "وَرُضۡوَٰنًا", note: "ضم الراء" },
-            "050-003": { hafs: "مِتۡنَا", shubah: "مُتۡنَا", note: "ضم الميم" },
-            "050-030": { hafs: "نَقُولُ", shubah: "يَقُولُ", note: "بياء الغيبة" },
-            "051-015": { hafs: "وَعُيُونٍ", shubah: "وَعِيُونٍ", note: "كسر العين" },
-            "051-023": { hafs: "مِثۡلَ مَآ", shubah: "مِثۡلُ مَآ", note: "رفع اللام بالضمة" },
-            "051-049": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "052-024": { hafs: "لُؤۡلُؤٌ", shubah: "لُولُؤٌ", note: "أبدل الهمزة الأولى واواً" },
-            "052-037": { hafs: "ٱلۡمُصَۜيۡطِرُونَ", shubah: "ٱلۡمُصَيۡطِرُونَ", note: "بالصاد وجهاً واحداً" },
-            "053-011": { hafs: "رَءَا", shubah: "رَءٰا", note: "أمال الراء والهمزة" },
-            "053-013": { hafs: "رَءَاهُ", shubah: "رَءٰاهُ", note: "أمال الراء والهمزة" },
-            "053-018": { hafs: "رَأَىٰ", shubah: "رَءٰى", note: "أمال الراء والهمزة" },
-            "054-012": { hafs: "عُيُونًا", shubah: "عِيُونًا", note: "كسر العين" },
-            "055-022": { hafs: "ٱللُّؤۡلُؤُ", shubah: "ٱللُّولُؤُ", note: "أبدل الهمزة الأولى واواً" },
-            "055-024": { hafs: "ٱلۡمُنشَـَٔاتُ", shubah: "ٱلۡمُنشِـَٔاتُ / ٱلۡمُنشَـَٔاتُ", note: "وجه كحفص والثاني بكسر الشين" },
-            "056-023": { hafs: "ٱللُّؤۡلُؤِ", shubah: "ٱللُّولُؤِ", note: "أبدل الهمزة الأولى واواً" },
-            "056-036": { hafs: "عُرُبًا", shubah: "عُرۡبًا", note: "أسكن الراء (الآية 37)" },
-            "056-047": { hafs: "مِتۡنَا", shubah: "مُتۡنَا", note: "ضم الميم" },
-            "056-062": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "056-066": { hafs: "إِنَّا لَمُغۡرَمُونَ", shubah: "أَئِنَّا لَمُغۡرَمُونَ", note: "زاد همزة الاستفهام" },
-            "057-009": { hafs: "لَرَءُوفٌ", shubah: "لَرَءُفٌ", note: "حذف الواو" },
-            "057-018": { hafs: "ٱلۡمُصَّدِّقِينَ وَٱلۡمُصَّدِّقَٰتِ", shubah: "ٱلۡمُصَدِّقِينَ وَٱلۡمُصَدِّقَٰتِ", note: "خفف الصاد فيهما" },
-            "057-020": { hafs: "وَرِضۡوَٰنٌ", shubah: "وَرُضۡوَٰنٌ", note: "ضم الراء" },
-            "057-027": { hafs: "رِضۡوَٰنِ", shubah: "رُضۡوَٰنِ", note: "ضم الراء" },
-            "058-011": { hafs: "ٱنشُزُواْ ... فَٱنشُزُواْ", shubah: "ٱنشِزُواْ ... فَٱنشِزُواْ", note: "وجه كحفص بضم الشين والثاني بكسر الشين" },
-            "059-002": { hafs: "بُيُوتَهُم", shubah: "بِيُوتَهُم", note: "كسر الباء" },
-            "059-008": { hafs: "وَرِضۡوَٰنًا", shubah: "وَرُضۡوَٰنًا", note: "ضم الراء" },
-            "059-010": { hafs: "رَءُوفٌ", shubah: "رَءُفٌ", note: "حذف الواو" },
-            "061-006": { hafs: "مِنۢ بَعۡدِي ٱسۡمُهُۥٓ", shubah: "مِنۢ بَعۡدِيَ ٱسۡمُهُۥٓ", note: "فتح الياء وصلاً" },
-            "061-008": { hafs: "مُتِمُّ نُورِهِۦ", shubah: "مُتِمٌّ نُورَهُۥ", note: "نوّن الميم ونصب الراء بالفتحة وضم هاء الضمير" },
-            "063-010": { hafs: "تَعۡمَلُونَ", shubah: "يَعۡمَلُونَ", note: "بياء الغيبة (الآية 11)" },
-            "065-001": { hafs: "بُيُوتِهِنَّ ... مُّبَيِّنَةٍ", shubah: "بِيُوتِهِنَّ ... مُّبَيَّنَةٍ", note: "كسر الباء وفتح الياء" },
-            "065-003": { hafs: "بَٰلِغُ أَمۡرِهِۦ", shubah: "بَٰلِغٌ أَمۡرَهُۥ", note: "نوّن الغين ونصب الراء وضم هاء الضمير" },
-            "065-008": { hafs: "نُّكۡرًا", shubah: "نُّكُرًا", note: "ضم الكاف" },
-            "065-011": { hafs: "مُّبَيِّنَٰتٍ", shubah: "مُّبَيَّنَٰتٍ", note: "فتح الياء" },
-            "066-004": { hafs: "وَجِبۡرِيلُ", shubah: "وَجَبۡرَئِلُ", note: "فتح الجيم والراء وزاد همزة مكسورة بعدها وحذف الياء" },
-            "066-008": { hafs: "نَّصُوحًا", shubah: "نُّصُوحًا", note: "ضم النون" },
-            "066-012": { hafs: "وَكُتُبِهِۦ", shubah: "وَكِتَٰبِهِۦ", note: "كسر الكاف وفتح التاء وزاد ألفاً بعدها (على الإفراد)" },
-            "067-028": { hafs: "وَمَن مَّعِيَ أَوۡ", shubah: "وَمَن مَّعِيۡٓ أَوۡ", note: "أسكن الياء ووسط المنفصل" },
-            "068-001": { hafs: "نٓ ۝ وَٱلۡقَلَمِ", shubah: "نُوَّ ٱلۡقَلَمِ", note: "أدغم النون في الواو وصلاً" },
-            "068-014": { hafs: "أَن كَانَ", shubah: "أَأَن كَانَ", note: "زاد همزة الاستفهام" },
-            "069-003": { hafs: "أَدۡرَىٰكَ", shubah: "أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "069-042": { hafs: "تَذَكَّرُونَ", shubah: "تَذَّكَّرُونَ", note: "شدد الذال" },
-            "070-016": { hafs: "نَزَّاعَةً", shubah: "نَزَّاعَةٌ", note: "رفع التاء" },
-            "070-038": { hafs: "بِشَهَٰدَٰتِهِمۡ", shubah: "بِشَهَٰدَتِهِمۡ", note: "أسقط الألف بعد الدال (على الإفراد) (آية 33)" },
-            "070-043": { hafs: "نُصُبٍ", shubah: "نَصۡبٍ", note: "فتح النون وأسكن الصاد" },
-            "071-028": { hafs: "بَيۡتِيَ", shubah: "بَيۡتِيۡ", note: "أسكن الياء" },
-            "072-003": { hafs: "وَأَنَّهُۥ", shubah: "وَإِنَّهُۥ", note: "كسر الهمزة" },
-            "072-004": { hafs: "وَأَنَّهُۥ", shubah: "وَإِنَّهُۥ", note: "كسر الهمزة" },
-            "072-006": { hafs: "وَأَنَّهُۥ", shubah: "وَإِنَّهُۥ", note: "كسر الهمزة" },
-            "072-019": { hafs: "وَأَنَّهُۥ", shubah: "وَإِنَّهُۥ", note: "كسر الهمزة" },
-            "073-006": { hafs: "رَّبُّ ٱلۡمَشۡرِقِ", shubah: "رَّبِّ ٱلۡمَشۡرِقِ", note: "جر الباء بالكسرة (آية 9)" },
-            "074-005": { hafs: "وَٱلرُّجۡزَ", shubah: "وَٱلرِّجۡزَ", note: "كسر الراء" },
-            "074-027": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "074-033": { hafs: "وَٱلَّيۡلِ إِذۡ أَدۡبَرَ", shubah: "وَٱلَّيۡلِ إِذَا دَبَرَ", note: "زاد ألفاً بعد الذال وحذف الهمزة وفتح الدال" },
-            "075-027": { hafs: "مَنۜ رَاقٍ", shubah: "مَن رَّاقٍ", note: "لم يسكت بينهما وأدغم النون في الراء من غير غنة" },
-            "075-036": { hafs: "سُدًى", shubah: "سُدٰى", note: "أمال الألف وقفاً" },
-            "075-037": { hafs: "يُمۡنَىٰ", shubah: "تُمۡنَىٰ", note: "بتاء التأنيث" },
-            "076-004": { hafs: "سَلَٰسِلَا۠", shubah: "سَلَٰسِلًا", note: "نوّن اللام وصلاً وبالألف فقط وقفاً" },
-            "076-015": { hafs: "قَوَارِيرَا۠", shubah: "قَوَارِيرًا", note: "نوّن الألف فيهما وصلاً ويقف عليهما بالألف" },
-            "076-016": { hafs: "قَوَارِيرَا۠", shubah: "قَوَارِيرًا", note: "نوّن الألف فيهما وصلاً ويقف عليهما بالألف" },
-            "076-019": { hafs: "لُؤۡلُؤًا", shubah: "لُولُؤًا", note: "أبدل الهمزة الأولى واواً" },
-            "076-021": { hafs: "خُضۡرٌ", shubah: "خُضۡرٍ", note: "جر الراء بالكسرة" },
-            "077-011": { hafs: "نُذۡرًا", shubah: "نُذُرًا", note: "ضم الذال (آية 6)" },
-            "077-014": { hafs: "أَدۡرَىٰكَ", shubah: "أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "077-033": { hafs: "جِمَٰلَتٌ", shubah: "جِمَٰلَٰتٌ", note: "زاد ألفاً بعد اللام (على الجمع)" },
-            "077-041": { hafs: "وَعُيُونٍ", shubah: "وَعِيُونٍ", note: "كسر العين" },
-            "078-024": { hafs: "وَغَسَّاقًا", shubah: "وَغَسَاقًا", note: "خفف السين (آية 25)" },
-            "079-011": { hafs: "نَّخِرَةً", shubah: "نَّٰخِرَةً", note: "زاد ألفاً بعد النون" },
-            "081-010": { hafs: "سُعِّرَتۡ", shubah: "سُعِرَتۡ", note: "خفف العين (آية 12)" },
-            "081-024": { hafs: "رَءَاهُ", shubah: "رَءٰاهُ", note: "أمال الراء والهمزة (آية 23)" },
-            "082-017": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف فيهما" },
-            "082-018": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف فيهما" },
-            "083-008": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف فيهما" },
-            "083-014": { hafs: "بَلۜ رَانَ", shubah: "بَل رَّانَ", note: "ترك السكت بينهما وأدغم اللام في الراء بغير غنة وأمال الألف" },
-            "083-019": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف فيهما" },
-            "083-031": { hafs: "فَكِهِينَ", shubah: "فَٰكِهِينَ", note: "زاد ألفاً بعد الفاء" },
-            "086-002": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "088-004": { hafs: "تَصۡلَىٰ", shubah: "تُصۡلَىٰ", note: "ضم التاء" },
-            "090-012": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "090-020": { hafs: "مُّؤۡصَدَةٌ", shubah: "مُّوصَدَةٌ", note: "أبدل الهمزة واواً ساكنة مدية" },
-            "096-007": { hafs: "رَّءَاهُ", shubah: "رَّءٰاهُ", note: "أمال الراء والهمزة" },
-            "097-002": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "101-003": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "101-010": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "104-005": { hafs: "وَمَآ أَدۡرَىٰكَ", shubah: "وَمَآ أَدۡرٰىكَ", note: "أمال الراء والألف" },
-            "104-008": { hafs: "مُّؤۡصَدَةٌ", shubah: "مُّوصَدَةٌ", note: "أبدل الهمزة واواً ساكنة مدية" },
-            "104-009": { hafs: "عَمَدٍ", shubah: "عُمُدٍ", note: "ضم العين والميم" },
-            "109-006": { hafs: "وَلِيَ دِينِ", shubah: "وَلِيۡ دِينِ", note: "أسكن الياء" }
-        };
-
-        // بناء قائمة السور الـ 114 مع دمج الجداول التفصيلية المستخرجة من الصور والمواضع الـ 540
+        // بناء قائمة السور الـ 114 ومزامنة مواضع المقارنة الصوتية ولوحات الرسم العثماني مع فرش السور حصراً (دون أي زيادة أو نقصان)
         const fullSurahsList = [];
+        const syncedFarshSpots = [];
+        const syncedSpotDetailsMap = {};
+
         for (let s = 1; s <= 114; s++) {
             const sPadded = String(s).padStart(3, '0');
-            let diffs = [];
-
-            if (bookSurahFarshTables[s]) {
-                diffs = bookSurahFarshTables[s].map(item => ({
-                    key: `${sPadded}-${String(item.ayah).padStart(3, '0')}`,
-                    ayah: item.ayah,
-                    ayahLabel: item.ayahLabel || String(item.ayah),
+            const rawTable = bookSurahFarshTables[s] || [];
+            const diffs = rawTable.map((item, idx) => {
+                // استخراج كافة أرقام الآيات في حال كان الموضع يشمل أكثر من آية (مثل: "97، 98" أو "57-58")
+                const labelText = String(item.ayahLabel || item.ayah);
+                const extractedAyahs = (labelText.match(/\d+/g) || [String(item.ayah)]).map(Number);
+                const primaryAyah = item.ayah || extractedAyahs[0] || 1;
+                const aPadded = String(primaryAyah).padStart(3, '0');
+                const baseKey = `${sPadded}-${aPadded}`;
+                const uniqueId = `${baseKey}-${idx}`;
+                const spotObj = {
+                    uid: uniqueId,
+                    key: baseKey,
+                    surahNum: s,
+                    surahName: allSurahNames[s],
+                    ayah: primaryAyah,
+                    ayahsList: extractedAyahs,
+                    ayahLabel: labelText,
                     hafs: item.hafs,
                     shubah: item.shubah,
                     note: item.note
-                }));
-            } else {
-                const keysForSurah = fullQuranAtlasIndex.filter(k => k.startsWith(sPadded + '-'));
-                diffs = keysForSurah.map(key => {
-                    const aNum = parseInt(key.split('-')[1], 10);
-                    const info = detailedWordNotes[key];
-                    return {
-                        key: key,
-                        ayah: aNum,
-                        ayahLabel: String(aNum),
-                        hafs: info ? info.hafs : `موضع الآية ${aNum} (حفص)`,
-                        shubah: info ? info.shubah : `موضع الآية ${aNum} (شعبة)`,
-                        note: info ? info.note : `موضع خلاف بين روايتي حفص وشعبة في سورة ${allSurahNames[s]} آية ${aNum}`
-                    };
-                });
-            }
+                };
+                syncedFarshSpots.push(spotObj);
+                syncedSpotDetailsMap[uniqueId] = spotObj;
+                return spotObj;
+            });
 
             fullSurahsList.push({
                 num: s,
@@ -2132,6 +1596,55 @@
                 ayahCount: surahAyahCounts[s] || 0,
                 diffs: diffs
             });
+        }
+
+        // تحديث العدادات في الترويسة والتبويبات لتطابق عدد مواضع فرش الحروف والسور بالضبط
+        document.getElementById('loaded-clips-counter').textContent = syncedFarshSpots.length;
+        document.getElementById('loaded-images-counter').textContent = syncedFarshSpots.length * 2;
+        const textlabTabLabel = document.getElementById('textlab-tab-label');
+        if (textlabTabLabel) {
+            textlabTabLabel.textContent = `الرسم العثماني (${syncedFarshSpots.length})`;
+        }
+
+        // تهيئة وتحميل مسارات الصور والصوتيات تلقائياً لكل موضع في فرش الحروف والسور فقط
+        async function autoLoadEmbeddedAndHostedMedia() {
+            let audioBasePath = './audio/';
+            let imagesBasePath = './images/';
+
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                for (const path of ['./audio/', './', './assets/audio/']) {
+                    try {
+                        const res = await fetch(`${path}002-051.mp3`, { method: 'HEAD' });
+                        if (res.ok) { audioBasePath = path; break; }
+                    } catch (e) {}
+                }
+                for (const path of ['./images/', './', './assets/images/']) {
+                    try {
+                        const res = await fetch(`${path}002-051-hafs.png`, { method: 'HEAD' });
+                        if (res.ok) { imagesBasePath = path; break; }
+                    } catch (e) {}
+                }
+            }
+
+            detectedAudioBasePath = audioBasePath;
+            detectedImagesBasePath = imagesBasePath;
+
+            syncedFarshSpots.forEach(function(spot) {
+                uploadedShubahClips[spot.key] = `${audioBasePath}${spot.key}.mp3`;
+                uploadedUthmaniImages[spot.key] = {
+                    key: spot.key,
+                    surahNum: spot.surahNum,
+                    ayahNum: spot.ayah,
+                    isDirectUrl: true,
+                    hafsUrl: `${imagesBasePath}${spot.key}-hafs.png`,
+                    shubahUrl: `${imagesBasePath}${spot.key}-shubah.png`
+                };
+            });
+
+            filterFarsh();
+            renderAudioLab();
+            populateTextLabFilters();
+            renderTextLab();
         }
 
         // تعبئة قائمة السور في تبويب فرش الحروف
@@ -2160,7 +1673,7 @@
                 if (diffFilter === 'no-diff' && s.diffs.length > 0) return false;
                 if (query) {
                     const matchName = s.name.includes(query) || String(s.num) === query;
-                    const matchDiff = s.diffs.some(d => String(d.ayah) === query || d.hafs.includes(query) || d.shubah.includes(query) || d.note.includes(query));
+                    const matchDiff = s.diffs.some(d => String(d.ayah) === query || (d.ayahLabel && d.ayahLabel.includes(query)) || d.hafs.includes(query) || d.shubah.includes(query) || d.note.includes(query));
                     return matchName || matchDiff;
                 }
                 return true;
@@ -2236,84 +1749,80 @@
             }).join('');
         }
 
-        // تعبئة قائمة السور في مختبر المقارنة الصوتية
+        // تعبئة قائمة السور في مختبر المقارنة الصوتية (متطابقة تماماً مع فرش السور)
         function populateAudioLabFilter() {
             const select = document.getElementById('audiolab-surah-filter');
             if (!select) return;
-            let opts = `<option value="all">جميع السور ذات الخلاف</option>`;
-            fullSurahsList.filter(s => s.diffs.length > 0).forEach(s => {
+            const surahsWithDiffs = fullSurahsList.filter(s => s.diffs.length > 0);
+            let opts = `<option value="all">جميع السور ذات الخلاف (${surahsWithDiffs.length} سورة • ${syncedFarshSpots.length} موضعاً)</option>`;
+            surahsWithDiffs.forEach(s => {
                 opts += `<option value="${s.num}">${s.num}. سورة ${s.name} (${s.diffs.length} موضع)</option>`;
             });
             select.innerHTML = opts;
         }
 
-        // عرض بطاقات مختبر المقارنة الصوتية
+        // عرض بطاقات مختبر المقارنة الصوتية (مطابقة 100% لفرش الحروف والسور والآيات)
         function renderAudioLab() {
             const grid = document.getElementById('audio-lab-grid');
             const badge = document.getElementById('audiolab-total-badge');
             if (!grid) return;
 
             const surahVal = document.getElementById('audiolab-surah-filter')?.value || 'all';
-            const statusVal = document.getElementById('audiolab-status-filter')?.value || 'all';
             const query = (document.getElementById('audiolab-search')?.value || '').trim();
 
-            const items = fullQuranAtlasIndex.filter(key => {
-                const parts = key.split('-');
-                const sNum = parseInt(parts[0], 10);
-                const aNum = parseInt(parts[1], 10);
-                const sName = allSurahNames[sNum] || '';
-                const info = detailedWordNotes[key];
-
-                if (surahVal !== 'all' && String(sNum) !== surahVal) return false;
-                if (statusVal === 'detailed' && !info) return false;
+            const items = syncedFarshSpots.filter(spot => {
+                if (surahVal !== 'all' && String(spot.surahNum) !== surahVal) return false;
                 if (query) {
-                    const match = key.includes(query) || sName.includes(query) || String(aNum) === query || (info && (info.hafs.includes(query) || info.shubah.includes(query) || info.note.includes(query)));
+                    const match = spot.key.includes(query) ||
+                        spot.surahName.includes(query) ||
+                        String(spot.ayah) === query ||
+                        spot.ayahsList.includes(Number(query)) ||
+                        (spot.ayahLabel && spot.ayahLabel.includes(query)) ||
+                        spot.hafs.includes(query) ||
+                        spot.shubah.includes(query) ||
+                        spot.note.includes(query);
                     if (!match) return false;
                 }
                 return true;
             });
 
-            if (badge) badge.innerHTML = `<i class="fas fa-headphones text-emerald-700 ml-1"></i> المواضع المعروضة: ${items.length}`;
+            if (badge) badge.innerHTML = `<i class="fas fa-headphones text-emerald-700 ml-1"></i> المواضع المعروضة: ${items.length} من ${syncedFarshSpots.length}`;
 
-            grid.innerHTML = items.slice(0, 90).map(key => {
-                const parts = key.split('-');
-                const sNum = parseInt(parts[0], 10);
-                const aNum = parseInt(parts[1], 10);
-                const sName = allSurahNames[sNum];
-                const info = detailedWordNotes[key];
-                const hafsTxt = info ? info.hafs : `آية ${aNum} (حفص)`;
-                const shubahTxt = info ? info.shubah : `آية ${aNum} (شعبة)`;
-                const noteTxt = info ? info.note : `موضع خلاف في سورة ${sName} - الآية ${aNum} (رمز المقطع: ${key}.mp3)`;
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-stone-200">لا توجد مواضع مطابقة لبحثك.</div>`;
+                return;
+            }
 
+            grid.innerHTML = items.map(spot => {
                 return `
                     <div class="bg-white rounded-2xl p-5 shadow-xs border border-stone-200 flex flex-col justify-between space-y-4">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full">سورة ${sName} - آية ${aNum}</span>
-                                <span class="bg-amber-100 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fas fa-check-circle ml-1"></i> MP3 جاهز</span>
+                                <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full">${spot.surahNum}. سورة ${spot.surahName} - آية ${spot.ayahLabel}</span>
+                                <span class="bg-amber-100 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fas fa-check-circle ml-1"></i> ${spot.key}</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2.5 text-center">
                                 <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5">
                                     <div class="text-[11px] text-slate-500 font-bold mb-1">حفص</div>
-                                    <div class="quran-text text-lg text-slate-800">${hafsTxt}</div>
+                                    <div class="quran-text text-lg text-slate-800">${spot.hafs}</div>
                                 </div>
                                 <div class="bg-emerald-50/70 border border-emerald-300 rounded-xl p-2.5">
                                     <div class="text-[11px] text-emerald-800 font-bold mb-1">شعبة</div>
-                                    <div class="quran-text text-lg font-bold text-emerald-950">${shubahTxt}</div>
+                                    <div class="quran-text text-lg font-bold text-emerald-950">${spot.shubah}</div>
                                 </div>
                             </div>
-                            <p class="text-xs text-slate-600 leading-relaxed">${noteTxt}</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">${spot.note}</p>
                         </div>
                         <div class="space-y-2 pt-1">
                             <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="playQuranAyahRecitation(${sNum}, ${aNum}, 'hafs', 'سورة ${sName} - آية ${aNum}', '${hafsTxt.replace(/'/g, "\\'")}')" class="bg-stone-200 hover:bg-stone-300 text-slate-800 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="playQuranAyahRecitation(${spot.surahNum}, ${spot.ayah}, 'hafs', 'سورة ${spot.surahName} - آية ${spot.ayahLabel}', '${spot.hafs.replace(/'/g, "\\'")}')" class="bg-stone-200 hover:bg-stone-300 text-slate-800 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
                                     <i class="fas fa-play"></i> حفص
                                 </button>
-                                <button type="button" onclick="playQuranAyahRecitation(${sNum}, ${aNum}, 'shubah', 'سورة ${sName} - آية ${aNum}', '${shubahTxt.replace(/'/g, "\\'")}')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <button type="button" onclick="playQuranAyahRecitation(${spot.surahNum}, ${spot.ayah}, 'shubah', 'سورة ${spot.surahName} - آية ${spot.ayahLabel}', '${spot.shubah.replace(/'/g, "\\'")}')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
                                     <i class="fas fa-play"></i> شعبة
                                 </button>
                             </div>
-                            <button type="button" onclick="playSequenceComparison(${sNum}, ${aNum}, 'سورة ${sName} - آية ${aNum}', '${hafsTxt.replace(/'/g, "\\'")}', '${shubahTxt.replace(/'/g, "\\'")}')" class="w-full bg-emerald-950 hover:bg-emerald-900 text-amber-300 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                            <button type="button" onclick="playSequenceComparison(${spot.surahNum}, ${spot.ayah}, 'سورة ${spot.surahName} - آية ${spot.ayahLabel}', '${spot.hafs.replace(/'/g, "\\'")}', '${spot.shubah.replace(/'/g, "\\'")}')" class="w-full bg-emerald-950 hover:bg-emerald-900 text-amber-300 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
                                 <i class="fas fa-right-left"></i> مقارنة متتابعة (حفص ثم شعبة)
                             </button>
                         </div>
@@ -2322,14 +1831,14 @@
             }).join('');
         }
 
-        // تعبئة فلاتر وفهرس السور المصور (540 موضعاً بالرسم العثماني)
+        // تعبئة فلاتر وفهرس السور المصور (مطابق 100% لسور وآيات فرش الحروف)
         function populateTextLabFilters() {
             const select = document.getElementById('textlab-surah-filter');
             const chipsBox = document.getElementById('uthmani-surah-index-chips');
             const surahsWithAtlas = fullSurahsList.filter(s => s.diffs.length > 0);
 
             if (select) {
-                let opts = `<option value="all">جميع السور المصورة (${fullQuranAtlasIndex.length} موضعاً)</option>`;
+                let opts = `<option value="all">جميع السور المصورة (${surahsWithAtlas.length} سورة • ${syncedFarshSpots.length} موضعاً)</option>`;
                 surahsWithAtlas.forEach(s => {
                     opts += `<option value="${s.num}">${s.num}. سورة ${s.name} (${s.diffs.length} لوحة)</option>`;
                 });
@@ -2339,7 +1848,7 @@
             if (chipsBox) {
                 chipsBox.innerHTML = surahsWithAtlas.map(s => `
                     <button type="button" onclick="selectAtlasSurahChip(${s.num})" class="atlas-chip bg-white hover:bg-emerald-900 hover:text-amber-300 text-slate-800 border border-stone-300 px-2.5 py-1 rounded-lg text-xs font-bold transition">
-                        ${s.name} <span class="text-[10px] opacity-75">(${s.diffs.length})</span>
+                        ${s.num}. ${s.name} <span class="text-[10px] opacity-75">(${s.diffs.length})</span>
                     </button>
                 `).join('');
             }
@@ -2353,74 +1862,67 @@
             }
         };
 
-        // عرض لوحات الرسم العثماني للمصحفين مع تظليل الكلمة المختلف فيها
+        // عرض لوحات الرسم العثماني للمصحفين (مطابقة 100% لمواضع فرش السور والآيات)
         function renderTextLab() {
             const container = document.getElementById('textlab-container');
             const totalBadge = document.getElementById('atlas-total-badge');
             if (!container) return;
 
             const surahVal = document.getElementById('textlab-surah-filter')?.value || 'all';
-            const typeVal = document.getElementById('textlab-type-filter')?.value || 'all';
             const query = (document.getElementById('textlab-search')?.value || '').trim();
 
-            const filteredKeys = fullQuranAtlasIndex.filter(key => {
-                const parts = key.split('-');
-                const sNum = parseInt(parts[0], 10);
-                const aNum = parseInt(parts[1], 10);
-                const sName = allSurahNames[sNum] || '';
-                const info = detailedWordNotes[key];
-
-                if (surahVal !== 'all' && String(sNum) !== surahVal) return false;
-                if (typeVal === 'with-notes' && !info) return false;
+            const filteredSpots = syncedFarshSpots.filter(spot => {
+                if (surahVal !== 'all' && String(spot.surahNum) !== surahVal) return false;
                 if (query) {
-                    const match = key.includes(query) || sName.includes(query) || String(aNum) === query || (info && (info.hafs.includes(query) || info.shubah.includes(query) || info.note.includes(query)));
+                    const match = spot.key.includes(query) ||
+                        spot.surahName.includes(query) ||
+                        String(spot.ayah) === query ||
+                        spot.ayahsList.includes(Number(query)) ||
+                        (spot.ayahLabel && spot.ayahLabel.includes(query)) ||
+                        spot.hafs.includes(query) ||
+                        spot.shubah.includes(query) ||
+                        spot.note.includes(query);
                     if (!match) return false;
                 }
                 return true;
             });
 
             if (totalBadge) {
-                totalBadge.innerHTML = `<i class="fas fa-layer-group text-emerald-700 ml-1"></i> المواضع المصورة المعروضة: ${filteredKeys.length}`;
+                totalBadge.innerHTML = `<i class="fas fa-layer-group text-emerald-700 ml-1"></i> المواضع المصورة المعروضة: ${filteredSpots.length} من ${syncedFarshSpots.length}`;
             }
 
-            if (filteredKeys.length === 0) {
+            if (filteredSpots.length === 0) {
                 container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-stone-200">لا توجد لوحات مطابقة لبحثك.</div>`;
                 return;
             }
 
             // تجميع اللوحات حسب السورة
             const groupedBySurah = {};
-            filteredKeys.forEach(key => {
-                const sNum = parseInt(key.split('-')[0], 10);
-                if (!groupedBySurah[sNum]) groupedBySurah[sNum] = [];
-                groupedBySurah[sNum].push(key);
+            filteredSpots.forEach(spot => {
+                if (!groupedBySurah[spot.surahNum]) groupedBySurah[spot.surahNum] = [];
+                groupedBySurah[spot.surahNum].push(spot);
             });
 
             const surahNums = Object.keys(groupedBySurah).map(Number).sort((a, b) => a - b);
 
             container.innerHTML = surahNums.map(sNum => {
                 const sName = allSurahNames[sNum];
-                const keys = groupedBySurah[sNum];
+                const spots = groupedBySurah[sNum];
 
-                const cardsHtml = keys.map(key => {
-                    const aNum = parseInt(key.split('-')[1], 10);
-                    const info = detailedWordNotes[key];
-                    const hafsHighlight = info ? info.hafs : `آية ${aNum}`;
-                    const shubahHighlight = info ? info.shubah : `آية ${aNum}`;
-                    const noteLabel = info ? info.note : `مقارنة الرسم والتشكيل بين مصحفي حفص وشعبة`;
-                    const hafsImg = `${detectedImagesBasePath}${key}-hafs.png`;
-                    const shubahImg = `${detectedImagesBasePath}${key}-shubah.png`;
+                const cardsHtml = spots.map(spot => {
+                    const hafsImg = `${detectedImagesBasePath}${spot.key}-hafs.png`;
+                    const shubahImg = `${detectedImagesBasePath}${spot.key}-shubah.png`;
 
                     return `
                         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-stone-200 space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
                                 <div class="flex items-center gap-2">
                                     <span class="bg-emerald-900 text-amber-300 text-xs font-extrabold px-3 py-1.5 rounded-full">
-                                        موضع ${key} • سورة ${sName} - آية ${aNum}
+                                        موضع ${spot.key} • سورة ${sName} - آية ${spot.ayahLabel}
                                     </span>
-                                    <span class="text-xs font-bold text-slate-600">${noteLabel}</span>
+                                    <span class="text-xs font-bold text-slate-600">${spot.note}</span>
                                 </div>
-                                <button type="button" onclick="playSequenceComparison(${sNum}, ${aNum}, 'سورة ${sName} - آية ${aNum}', '${hafsHighlight.replace(/'/g, "\\'")}', '${shubahHighlight.replace(/'/g, "\\'")}')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold px-3.5 py-1.5 rounded-full text-xs transition flex items-center gap-1.5 shadow-xs">
+                                <button type="button" onclick="playSequenceComparison(${sNum}, ${spot.ayah}, 'سورة ${sName} - آية ${spot.ayahLabel}', '${spot.hafs.replace(/'/g, "\\'")}', '${spot.shubah.replace(/'/g, "\\'")}')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold px-3.5 py-1.5 rounded-full text-xs transition flex items-center gap-1.5 shadow-xs">
                                     <i class="fas fa-volume-high"></i> مقارنة صوتية
                                 </button>
                             </div>
@@ -2430,18 +1932,18 @@
                                 <div class="rounded-2xl border border-stone-300 bg-stone-50/50 p-3.5 flex flex-col justify-between space-y-3">
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/70 pb-2">
                                         <span class="bg-stone-200 text-slate-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">
-                                            <i class="fas fa-book-open ml-1"></i> رسم مصحف حفص العثماني (hafs-${key})
+                                            <i class="fas fa-book-open ml-1"></i> رسم مصحف حفص العثماني (hafs-${spot.key})
                                         </span>
                                         <span class="bg-amber-100/80 border border-amber-300 text-amber-950 text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5">
                                             <i class="fas fa-highlighter text-amber-600"></i> الكلمة المختلف فيها:
-                                            <mark class="bg-amber-300/90 text-emerald-950 px-2 py-0.5 rounded-md quran-text text-base font-bold">${hafsHighlight}</mark>
+                                            <mark class="bg-amber-300/90 text-emerald-950 px-2 py-0.5 rounded-md quran-text text-base font-bold">${spot.hafs}</mark>
                                         </span>
                                     </div>
                                     <div class="min-h-28 flex items-center justify-center bg-white rounded-xl p-2 border border-stone-100">
-                                        <img src="${hafsImg}" alt="رسم مصحف حفص ${key}" loading="lazy" onerror="handleUthmaniImgError(this, '${key}', 'hafs')" class="max-h-44 w-auto object-contain mx-auto">
+                                        <img src="${hafsImg}" alt="رسم مصحف حفص ${spot.key}" loading="lazy" onerror="handleUthmaniImgError(this, '${spot.key}', 'hafs')" class="max-h-44 w-auto object-contain mx-auto">
                                         <div class="hidden text-center py-4 px-3 space-y-1">
-                                            <div class="quran-text text-2xl text-slate-800">${hafsHighlight}</div>
-                                            <div class="text-[11px] text-slate-400">ملف اللوحة: ${key}-hafs.png</div>
+                                            <div class="quran-text text-2xl text-slate-800">${spot.hafs}</div>
+                                            <div class="text-[11px] text-slate-400">ملف اللوحة: ${spot.key}-hafs.png</div>
                                         </div>
                                     </div>
                                 </div>
@@ -2450,18 +1952,18 @@
                                 <div class="rounded-2xl border-2 border-emerald-500/70 bg-emerald-50/20 p-3.5 flex flex-col justify-between space-y-3">
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/70 pb-2">
                                         <span class="bg-amber-400 text-emerald-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full">
-                                            <i class="fas fa-book-quran ml-1"></i> رسم مصحف شعبة العثماني (shubah-${key})
+                                            <i class="fas fa-book-quran ml-1"></i> رسم مصحف شعبة العثماني (shubah-${spot.key})
                                         </span>
                                         <span class="bg-emerald-100/90 border border-emerald-400 text-emerald-950 text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5">
                                             <i class="fas fa-highlighter text-emerald-700"></i> الكلمة المختلف فيها:
-                                            <mark class="bg-amber-300 text-emerald-950 px-2 py-0.5 rounded-md quran-text text-base font-bold">${shubahHighlight}</mark>
+                                            <mark class="bg-amber-300 text-emerald-950 px-2 py-0.5 rounded-md quran-text text-base font-bold">${spot.shubah}</mark>
                                         </span>
                                     </div>
                                     <div class="min-h-28 flex items-center justify-center bg-white rounded-xl p-2 border border-emerald-100">
-                                        <img src="${shubahImg}" alt="رسم مصحف شعبة ${key}" loading="lazy" onerror="handleUthmaniImgError(this, '${key}', 'shubah')" class="max-h-44 w-auto object-contain mx-auto">
+                                        <img src="${shubahImg}" alt="رسم مصحف شعبة ${spot.key}" loading="lazy" onerror="handleUthmaniImgError(this, '${spot.key}', 'shubah')" class="max-h-44 w-auto object-contain mx-auto">
                                         <div class="hidden text-center py-4 px-3 space-y-1">
-                                            <div class="quran-text text-2xl font-bold text-emerald-950">${shubahHighlight}</div>
-                                            <div class="text-[11px] text-emerald-600/80">ملف اللوحة: ${key}-shubah.png</div>
+                                            <div class="quran-text text-2xl font-bold text-emerald-950">${spot.shubah}</div>
+                                            <div class="text-[11px] text-emerald-600/80">ملف اللوحة: ${spot.key}-shubah.png</div>
                                         </div>
                                     </div>
                                 </div>
@@ -2477,7 +1979,7 @@
                                 <span class="w-8 h-8 rounded-lg bg-amber-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center">${sNum}</span>
                                 <h3 class="font-bold font-amiri text-xl text-amber-300">سورة ${sName}</h3>
                             </div>
-                            <span class="bg-emerald-900 border border-emerald-700 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full">${keys.length} موضع مصور بالرسم العثماني</span>
+                            <span class="bg-emerald-900 border border-emerald-700 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full">${spots.length} موضع مصور بالرسم العثماني</span>
                         </div>
                         <div class="space-y-4">${cardsHtml}</div>
                     </div>
@@ -2548,7 +2050,7 @@
             { cat: 'farsh', q: 'كيف يقرأ شعبة قوله تعالى ﴿وَأَرۡجُلَكُمۡ﴾ في آية الوضوء بسورة المائدة؟', opts: ['بنصب اللام كحفص', 'بكسر اللام ﴿وَأَرۡجُلِكُمۡ﴾ عطفاً على المجرور', 'برفع اللام ﴿وَأَرۡجُلُكُمۡ﴾', 'بإسكان اللام'], ans: 1 },
             { cat: 'farsh', q: 'ما قراءة شعبة في قوله تعالى ﴿وَلِيَ دِينِ﴾ في سورة الكافرون؟', opts: ['بفتح الياء كحفص', 'بإسكان الياء ﴿وَلِيۡ دِينِ﴾', 'بحذف الياء', 'بكسر الياء'], ans: 1 },
             { cat: 'farsh', q: 'كيف يقرأ شعبة ﴿فَمَآ ءَاتَىٰنِۦَ ٱللَّهُ﴾ في سورة النمل؟', opts: ['بفتح الياء وصلاً وإثباتها وقفاً', 'بحذف الياء وصلاً ووقفاً (فما آتانِ الله / فما آتانْ)', 'بإسكان الياء وصلاً', 'بإمالة الألف'], ans: 1 },
-            { cat: 'farsh', q: 'كيف يقرأ شعبة ﴿حَمَّالَةَ ٱلۡحَطَبِ﴾ في سورة المسد؟', opts: ['بالنصب على الذم كحفص', 'بالرفع ﴿حَمَّالَةُ﴾ على الخبرية', 'بالجر على النعت', 'بالتنوين'], ans: 1 }
+            { cat: 'farsh', q: 'كيف يقرأ شعبة ﴿كُفُوًا أَحَدُۢ﴾ في سورة الإخلاص؟', opts: ['بإثبات الواو كحفص', 'بالهمز بدلاً من الواو ﴿كُفُؤًا﴾', 'بإسكان الفاء', 'بحذف الواو'], ans: 1 }
         ];
 
         let currentQuizCategory = 'all';
@@ -2571,7 +2073,6 @@
                 ? [...quizQuestionBank]
                 : quizQuestionBank.filter(item => item.cat === currentQuizCategory);
 
-            // خلط الأسئلة عشوائياً
             for (let i = pool.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -2661,23 +2162,18 @@
             if (farshSearch) farshSearch.addEventListener('input', filterFarsh);
 
             const audioSurahFilter = document.getElementById('audiolab-surah-filter');
-            const audioStatusFilter = document.getElementById('audiolab-status-filter');
             const audioSearch = document.getElementById('audiolab-search');
             if (audioSurahFilter) audioSurahFilter.addEventListener('change', renderAudioLab);
-            if (audioStatusFilter) audioStatusFilter.addEventListener('change', renderAudioLab);
             if (audioSearch) audioSearch.addEventListener('input', renderAudioLab);
 
             const textSurahFilter = document.getElementById('textlab-surah-filter');
-            const textTypeFilter = document.getElementById('textlab-type-filter');
             const textSearch = document.getElementById('textlab-search');
             const resetAtlasBtn = document.getElementById('reset-surah-index-btn');
             if (textSurahFilter) textSurahFilter.addEventListener('change', renderTextLab);
-            if (textTypeFilter) textTypeFilter.addEventListener('change', renderTextLab);
             if (textSearch) textSearch.addEventListener('input', renderTextLab);
             if (resetAtlasBtn) {
                 resetAtlasBtn.addEventListener('click', function() {
                     if (textSurahFilter) textSurahFilter.value = 'all';
-                    if (textTypeFilter) textTypeFilter.value = 'all';
                     if (textSearch) textSearch.value = '';
                     renderTextLab();
                 });
